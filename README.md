@@ -372,10 +372,11 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 <details>
 <summary>🔄 Versionsverlauf / Change Log / Lịch sử phiên bản</summary>
 
-## 3.1.0
+## Version 3.1.0
 
-## Neu
+### Neu
 - Smartes Setzen der für Unterschriften optimierten QSettings bei Erstbenutzung und bei Versionswechsel (die Einstellungen können manuell im Dateinamensdialog angepasst werden)
+ Anmerkung: dies ist nur erforderlich wenn mehrere DAU (GF u. BL der LH) am selben Dokument arbeiten / unterschreiben.
 
 ## Version 3.0.0
 
