@@ -3457,7 +3457,12 @@ Mẹo: Bạn có thể điều chỉnh cài đặt trong menu ngữ cảnh.
         "ocr_status_done": "OCR hoàn tất",
 
         # ============================================
-        # 114. THOÁT CHƯƠNG TRÌNH
+        # 114. Drag & Drop
+        # ============================================
+        "drop_only_first_file": "{0} tệp được thả – chỉ mở: {1}",
+
+        # ============================================
+        # 115. THOÁT CHƯƠNG TRÌNH
         # ============================================
         "app_quitting": "Đang thoát chương trình",
 

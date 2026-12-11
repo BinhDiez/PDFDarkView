@@ -3519,7 +3519,12 @@ Tipp: Im Kontextmenü können Sie die Einstellungen anpassen.
         "ocr_status_done": "OCR abgeschlossen",
 
         # ============================================
-        # 114. PROGRAMM BEENDEN
+        # 114. Drag & Drop
+        # ============================================
+        "drop_only_first_file": "{0} Dateien abgelegt – öffne nur: {1}",
+
+        # ============================================
+        # 115. PROGRAMM BEENDEN
         # ============================================
         "app_quitting": "Programm wird beendet",
 

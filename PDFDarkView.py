@@ -88,17 +88,6 @@ import pyttsx3
 import os
 os.environ["QT_API"] = "pyside6"
 os.environ["FORCE_QT_API"] = "1"
-
-# # Debug: Umgebung protokollieren ???
-# try:
-#     with open(os.path.join(os.path.expanduser("~"),"Desktop", "pdftools_debug.txt"), "w") as f:
-#         f.write(f"QT_API={os.environ.get('QT_API')}\n")
-#         f.write(f"FORCE_QT_API={os.environ.get('FORCE_QT_API')}\n")
-#         f.write(f"sys.frozen={getattr(sys, 'frozen', False)}\n")
-#         f.write(f"sys._MEIPASS={getattr(sys, '_MEIPASS', 'n/a')}\n")
-# except Exception:
-#     pass
-
 import qtawesome as qta
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 from PyPDF2 import PdfReader, PdfWriter
@@ -238,7 +227,7 @@ from PySide6.QtGui import (
 ### AKTUELLE PROGRAMM-VERSION
 ### = GitHub‑Release‑Tag (ohne führendes 'v')
 ### ====================================================
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.2.0"
 
 # PDFDarkView_2.6.2_macOS_arm64.7z
 # PDFDarkView_2.6.2_macOS_x86_64.7z
@@ -247,6 +236,14 @@ APP_VERSION = "3.0.0"
 # ACHTUNG: nur als PW geschütztes ZIP auf GitHub hochladen
 
 """ Changelog:
+
+    3.2.0
+        ✨ Neu
+        Drag & Drop von PDF auf das geöffnete Fenster und die Zeichenfläche
+
+    3.1.0
+        ✨ Neu
+        Smartes Setzen der für Unterschriften optimierten QSettings bei Erstbenutzung und bei Versionswechsel (die Einstellungen können manuell im Dateinamensdialog angepasst werden) Anmerkung: dies ist nur erforderlich wenn mehrere DAU (GF u. BL der LH) am selben Dokument arbeiten / unterschreiben.
 
     3.0.0
         ✨ Neu
@@ -1233,12 +1230,41 @@ class Config:
         saved_version = get_saved_version()
         current_version = APP_VERSION
 
-        # Prüfen, ob Versionswechsel stattgefunden hat
-        version_changed = saved_version != current_version
+        # Erststart erkennen: keine gespeicherte Version ODER Version
+        # entspricht bereits der aktuellen (Fallback-Wert) UND Initialisierungs-
+        # marker fehlt.
+        user_base_check = cls.get_user_data_dir()
+        init_marker_path = (
+            os.path.join(user_base_check, ".initialized")
+            if user_base_check
+            else None
+        )
+        init_marker_exists = (
+            bool(init_marker_path) and os.path.exists(init_marker_path)
+        )
+
+        first_start = (
+            saved_version is None
+            or not init_marker_exists
+        )
+
+        # Versionswechsel = gespeicherte Version existiert UND unterscheidet
+        # sich von der aktuellen. Bei Erststart ist das ausdrücklich NICHT
+        # dasselbe wie ein "Wechsel" – aber wir wollen in beiden Fällen die
+        # Smart-Defaults setzen.
+        version_changed = (
+            saved_version is not None
+            and saved_version != current_version
+        )
+
+        # Smart-Reset ist bei Erststart UND bei Versionswechsel sinnvoll.
+        apply_smart_defaults = first_start or version_changed
 
         print(f"📌 Gespeicherte Version: {saved_version}")
         print(f"📌 Aktuelle Version: {current_version}")
+        print(f"📌 Erststart: {'JA' if first_start else 'NEIN'}")
         print(f"📌 Versionswechsel: {'JA' if version_changed else 'NEIN'}")
+        print(f"📌 Smart-Defaults anwenden: {'JA' if apply_smart_defaults else 'NEIN'}")
 
         # ----- 1. ALLE Ordner NUR beim ersten Start kopieren -----
         # Welche Ordner sollen NUR initial kopiert werden (kein Überschreiben)?
@@ -1303,18 +1329,29 @@ class Config:
             else:
                 print(f"  ⚠️ {filename} nicht in {src_translations} gefunden")
 
-        # ----- 3. Bei Versionswechsel: Version speichern (KEINE Abfrage!) -----
-        if version_changed:
-            print("🔄 Versionswechsel erkannt - Version wird aktualisiert")
-            # Neue Version speichern
+        # ----- 3. Smart-Defaults bei Erststart und Versionswechsel setzen -----
+        if apply_smart_defaults:
+            reason = "Erststart" if first_start else "Versionswechsel"
+            print(f"🔄 {reason} erkannt – Smart-Defaults werden vorgemerkt")
+
+            try:
+                _settings = QSettings("BinhDiez", "PDFDarkView")
+                _settings.setValue("filename/_smart_defaults_pending", True)
+                _settings.sync()
+                print("📌 Smart-Defaults für Dateinamen vorgemerkt")
+            except Exception as e:
+                print(f"⚠️ Smart-Defaults-Marker konnte nicht gesetzt werden: {e}")
+
+            # Neue Version speichern (auch beim Erststart – damit beim
+            # nächsten Start version_changed korrekt erkannt wird)
             save_current_version()
             print(f"✅ Version auf {current_version} aktualisiert")
+        else:
+            print("⏭️ Kein Erststart, kein Versionswechsel – Smart-Defaults bleiben unangetastet")
 
             # KEINE Abfrage für GitHub-Download!
             # Der Benutzer kann über das Menü 'Extras → Übersetzungen aktualisieren'
             # alle Sprachen manuell herunterladen
-        else:
-            print("⏭️ Kein Versionswechsel - Basis-Sprachen bleiben unverändert")
 
         # Marker für erfolgreiche Initialisierung
         marker = os.path.join(user_base, ".initialized")
@@ -10597,10 +10634,67 @@ class RecentPathsDialog(QDialog):
         """Gibt den ausgewählten Pfad zurück (für externe Nutzung)"""
         return self.selected_path
 
+### =============================================================
+### DropAwareGraphicsView (für Drag & Drop auf das Hauptfenster)
+### =============================================================
 
-### ================================================
+class DropAwareGraphicsView(QGraphicsView):
+    """
+    QGraphicsView, die Drag & Drop von PDF-Dateien akzeptiert
+    und an das Hauptfenster (PDFViewer) weiterleitet.
+
+    Notwendig, weil QGraphicsView sonst Drops auf ihrer viewport()
+    abfängt, bevor sie das QMainWindow erreichen.
+    """
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._drop_handler = None  # Wird vom PDFViewer gesetzt
+
+    def set_drop_handler(self, handler):
+        """Setzt das Objekt, das die Drop-Events verarbeitet (PDFViewer)."""
+        self._drop_handler = handler
+        # Viewport muss Drops akzeptieren, damit dragEnterEvent ankommt
+        self.setAcceptDrops(True)
+        self.viewport().setAcceptDrops(True)
+
+    # ---- Drag-Handler auf der View ----
+
+    def dragEnterEvent(self, event):
+        if self._drop_handler and self._drop_handler.can_accept_pdf_drop(
+            event.mimeData()
+        ):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            return
+        # Fallback: Standard-Verhalten (ScrollHandDrag etc.)
+        super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event):
+        if self._drop_handler and self._drop_handler.can_accept_pdf_drop(
+            event.mimeData()
+        ):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            return
+        super().dragMoveEvent(event)
+
+    def dragLeaveEvent(self, event):
+        event.accept()
+
+    def dropEvent(self, event):
+        if self._drop_handler:
+            handled = self._drop_handler.handle_pdf_drop(event.mimeData())
+            if handled:
+                event.setDropAction(Qt.DropAction.CopyAction)
+                event.accept()
+                return
+        super().dropEvent(event)
+
+
+### ===============================================
 ### MacFileOpenFilter
-### ================================================
+### ===============================================
 
 
 class MacFileOpenFilter(QObject):
@@ -18057,7 +18151,7 @@ class ExportImagesDialog(QDialog):
         dpi_layout = QHBoxLayout()
         self.dpi_spin = QSpinBox()
         self.dpi_spin.setRange(72, 600)
-        self.dpi_spin.setValue(150)
+        self.dpi_spin.setValue(300)
         self.dpi_spin.setSuffix(" DPI")
         dpi_layout.addWidget(self.dpi_spin)
         dpi_layout.addStretch()
@@ -42094,12 +42188,16 @@ class PDFViewer(QMainWindow):
         # Erstelle BaseWindow als Mitglied
         self.base_window = BaseWindow()
 
+        # Drag & Drop auf das Hauptfenster aktivieren
+        self.setAcceptDrops(True)
+
         # macOS-spezifische Fixes SOFORT nach Initialisierung
         self.setup_macos_specific_fixes()
 
         # QGraphicsView / Scene für bessere Performance
         t0 = time.time()
-        self.graphics_view = QGraphicsView()
+        self.graphics_view = DropAwareGraphicsView()
+        self.graphics_view.set_drop_handler(self)
         self.graphics_view.setCursor(Qt.CursorShape.ArrowCursor)
         self.graphics_view.viewport().setCursor(Qt.CursorShape.ArrowCursor)
         self.scene = QGraphicsScene()
@@ -42130,6 +42228,15 @@ class PDFViewer(QMainWindow):
         settings = QSettings("BinhDiez", "PDFDarkView")
         self.voice_enabled = settings.value("voice_enabled", True, type=bool)
         self.voice_speed = settings.value("voice_speed", 1.0, type=float)
+
+        # Smart-Defaults anwenden, falls vom Versionswechsel vorgemerkt
+        try:
+            if settings.value("filename/_smart_defaults_pending", False, type=bool):
+                self._apply_smart_filename_defaults()
+                settings.setValue("filename/_smart_defaults_pending", False)
+                settings.sync()
+        except Exception as e:
+            print(f"[SmartDefaults] Fehler beim Anwenden: {e}")
 
         # Referenz auf den aktuell laufenden say-Prozess
         self._say_process = None
@@ -42353,11 +42460,18 @@ class PDFViewer(QMainWindow):
         self.original_pdf_path = None
 
         # PDF sofort laden wenn Pfad übergeben
-        if self.pdf_path and os.path.exists(self.pdf_path):
+        if self.pdf_path and os.path.isfile(self.pdf_path) and self.pdf_path.lower().endswith(".pdf"):
             QTimer.singleShot(100, self.load_pdf)
+        elif self.pdf_path:
+            print(f"[__init__] ignoriere ungültigen input_path: {self.pdf_path!r}")
+            self.pdf_path = None
 
         # Debug-Ausgabe Prüfung der externen Tools
         self.debug_tool_environment()
+
+        # Drag & Drop aktivieren (Hauptfenster + Zeichenfläche)
+        self.setAcceptDrops(True)
+        self.graphics_view.set_drop_handler(self)
 
         # Cursor Immer Pfeil, egal was kommt
         self.setCursor(Qt.CursorShape.ArrowCursor)
@@ -45784,6 +45898,192 @@ class PDFViewer(QMainWindow):
             os.remove(version_file)
             print(f"🗑️ Version zurückgesetzt: {version_file}")
 
+    # ------------------------------------------------------------------
+    # Drag & Drop (PDF-Dateien auf Fenster/Zeichenfläche ziehen)
+    # ------------------------------------------------------------------
+
+    def _extract_pdf_paths(self, mime_data):
+        """
+        Extrahiert gültige lokale PDF-Pfade aus QMimeData.
+        Berücksichtigt sowohl file://-URLs als auch raw-Text-Pfade.
+        """
+        if mime_data is None:
+            return []
+        paths = []
+        seen = set()
+
+        # 1. Über URLs (Standard bei Datei-Drops aus Explorer/Finder)
+        if mime_data.hasUrls():
+            for url in mime_data.urls():
+                if not url.isLocalFile():
+                    continue
+                p = url.toLocalFile()
+                if not p:
+                    continue
+                # macOS: file:// mit /private/var/... → über NSURL auflösen
+                if (
+                    platform.system() == "Darwin"
+                    and p.startswith("/private/var/folders/")
+                ):
+                    try:
+                        from AppKit import NSURL
+
+                        nsurl = NSURL.URLWithString_(url.toString())
+                        if nsurl:
+                            resolved = nsurl.fileSystemRepresentation().decode("utf-8")
+                            if resolved:
+                                p = resolved
+                    except Exception:
+                        pass
+                if p.lower().endswith(".pdf") and os.path.isfile(p):
+                    real = os.path.realpath(p)
+                    if real not in seen:
+                        seen.add(real)
+                        paths.append(p)
+
+        # 2. Fallback: reiner Text (manche Apps droppen Pfade als text/plain)
+        if not paths and mime_data.hasText():
+            raw = mime_data.text().strip()
+            if raw:
+                # Zeilenweise prüfen (mehrere Pfade oft durch \n getrennt)
+                for line in raw.splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    # file://-Präfix entfernen
+                    if line.startswith("file://"):
+                        try:
+                            line = QUrl(line).toLocalFile()
+                        except Exception:
+                            continue
+                    if line.lower().endswith(".pdf") and os.path.isfile(line):
+                        real = os.path.realpath(line)
+                        if real not in seen:
+                            seen.add(real)
+                            paths.append(line)
+
+        return paths
+
+    def _drop_blocked_reason(self):
+        """
+        Liefert einen Grund-String nur, wenn der Drop aus technischen Gründen
+        NICHT angenommen werden darf (laufender Ladevorgang / OCR).
+        Modus-Konflikte werden hier NICHT geprüft – die werden bei Bedarf
+        über _prompt_save_before_close abgefragt (konsistent zu allen
+        anderen Öffnen-Aktionen).
+        """
+        # Laufender Ladevorgang → Drop technisch nicht sinnvoll
+        if hasattr(self, "pdf_loader") and self.pdf_loader is not None:
+            try:
+                if self.pdf_loader.isRunning():
+                    return "loading"
+            except RuntimeError:
+                pass
+        # Laufende OCR → wir würden uns selbst ins Knie schießen
+        if getattr(self, "ocr_in_progress", False):
+            return "ocr"
+        return None
+
+    def can_accept_pdf_drop(self, mime_data):
+        """
+        Wird von DropAwareGraphicsView und den QMainWindow-Handlern aufgerufen.
+        Prüft nur grundsätzliche Annehmbarkeit (kein Dialog, keine Datei-Öffnung).
+        """
+        if self._drop_blocked_reason() is not None:
+            return False
+        return bool(self._extract_pdf_paths(mime_data))
+
+    def handle_pdf_drop(self, mime_data):
+        """
+        Verarbeitet den eigentlichen Drop. Wird von DropAwareGraphicsView
+        (Viewport) und dropEvent (Hauptfenster) aufgerufen.
+
+        Returns:
+            True, wenn Drop behandelt wurde; False, wenn verworfen.
+        """
+        paths = self._extract_pdf_paths(mime_data)
+        if not paths:
+            return False
+
+        # Technische Blockade (Ladevorgang / OCR) → still ignorieren,
+        # keine Erklärung an den Benutzer (bewusst kein say/status).
+        if self._drop_blocked_reason() is not None:
+            return False
+
+        target = paths[0]  # nur erste PDF öffnen
+
+        # ---------------------------------------------------------------
+        # Konsistent zu open_file_dialog / Quit: Nachfrage "Speichern?"
+        # wenn ein bearbeitbarer Modus aktiv ist. Andernfalls direkt öffnen.
+        # ---------------------------------------------------------------
+        if self._is_any_editable_mode_active():
+            if not self._prompt_save_before_close(
+                keep_open=False,
+                action_description=self.tr("action_open_new_pdf"),
+            ):
+                # Benutzer hat abgebrochen (Dialog weggeklickt o. ä.)
+                return False
+
+        # Recent-Pfade aktualisieren (wie in open_file_dialog)
+        try:
+            self.recent_paths.add_both(target)
+            self.update_recent_menu()
+        except Exception as e:
+            print(f"[Drop] Recent-Update fehlgeschlagen: {e}")
+
+        # Info bei mehreren Dateien
+        if len(paths) > 1:
+            self.statusBar().showMessage(
+                self.tr("drop_only_first_file", len(paths), os.path.basename(target)),
+                5000,
+            )
+
+        # Fenster in den Vordergrund
+        self.show()
+        self.raise_()
+        self.activateWindow()
+
+        # Laden
+        self.handle_new_pdf(target)
+        return True
+
+    def _is_any_editable_mode_active(self):
+        """True, wenn irgendein Modus aktiv ist, der ungespeicherte Änderungen haben kann."""
+        return bool(
+            getattr(self, "text_mode", False)
+            or getattr(self, "signature_mode", False)
+            or getattr(self, "image_mode", False)
+            or getattr(self, "form_mode", False)
+            or getattr(self, "redaction_mode", False)
+        )
+
+    # ---- QMainWindow-Handler (Fenster selbst) ----
+
+    def dragEnterEvent(self, event):
+        if self.can_accept_pdf_drop(event.mimeData()):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            return
+        super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event):
+        if self.can_accept_pdf_drop(event.mimeData()):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            return
+        super().dragMoveEvent(event)
+
+    def dragLeaveEvent(self, event):
+        event.accept()
+
+    def dropEvent(self, event):
+        if self.handle_pdf_drop(event.mimeData()):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            return
+        event.ignore()
+
+
     ###=======================================
     ### Zuletzt verwendete Pfade
     ###=======================================
@@ -46040,6 +46340,24 @@ class PDFViewer(QMainWindow):
         """Zentrale PDF-Behandlung für alle Öffnen-Methoden"""
         if not self.check_for_unsaved_changes("open_new_pdf"):
             return
+
+        # ---------------------------------------------------------------
+        # Zentraler Guard: nur existierende PDF-Dateien zulassen.
+        # Fängt Debug-Adapter-Pfade, Ordner, Nicht-PDFs etc. ab,
+        # egal über welchen Weg (CLI, FileOpen, Drag & Drop, Recent).
+        # ---------------------------------------------------------------
+        if not pdf_path or not isinstance(pdf_path, str):
+            print(f"[handle_new_pdf] ignoriere ungültigen Pfad: {pdf_path!r}")
+            return
+
+        if not os.path.isfile(pdf_path):
+            print(f"[handle_new_pdf] ignoriere – kein File: {pdf_path!r}")
+            return
+
+        if not pdf_path.lower().endswith(".pdf"):
+            print(f"[handle_new_pdf] ignoriere – keine PDF: {pdf_path!r}")
+            return
+        # ---------------------------------------------------------------
 
         self.pdf_path = pdf_path
         self.current_page = 0
@@ -52923,6 +53241,57 @@ class PDFViewer(QMainWindow):
         except Exception as e:
             print(f"FEHLER beim Finalisieren des Speicherns: {e}")
 
+    def _apply_smart_filename_defaults(self):
+        """
+        Setzt die Dateinamen- und Backup-Einstellungen auf die 'Smart'-
+        Voreinstellungen für Unterschrifts-Workflows.
+
+        Wird beim Versionswechsel aufgerufen. Stiller Reset – der Nutzer
+        bekommt keinen Dialog und keine Bestätigung.
+
+        Absichtlich NICHT zurückgesetzt:
+        - filename/username        (Systemname, pro Nutzer korrekt)
+        - filename/known_usernames (historisch, wird weiter gepflegt)
+        - filename/known_action_suffixes (historisch)
+        - voice_enabled / voice_speed   (Barrierefreiheit bleibt erhalten)
+        - language                      (Sprachwahl bleibt erhalten)
+        """
+        settings = QSettings("BinhDiez", "PDFDarkView")
+
+        smart_values = {
+            # --- Dateiname ---
+            "filename/use_timestamp": False,
+            "filename/timestamp_format": "%Y%m%d_%H%M%S",  # bleibt für später
+            "filename/timestamp_position": "after",        # bleibt für später
+            "filename/use_username_in_suffix": True,
+            "filename/username_position": "suffix",
+            "filename/accumulate_usernames": True,
+            "filename/separator": " ",
+            "filename/behavior": "new_file",
+            "filename/delete_source_after_save": True,
+            # --- Backup ---
+            "create_backup": False,
+        }
+
+        for key, value in smart_values.items():
+            settings.setValue(key, value)
+
+        settings.sync()
+        print("[SmartDefaults] Dateinamen- und Backup-Einstellungen gesetzt:")
+        for k, v in smart_values.items():
+            print(f"  {k} = {v!r}")
+
+        # Falls bereits Menü/Statusleiste existieren: Backup-Action angleichen
+        try:
+            if hasattr(self, "create_backup"):
+                self.create_backup = False
+            if hasattr(self, "backup_action") and self.backup_action is not None:
+                self.backup_action.blockSignals(True)
+                self.backup_action.setChecked(False)
+                self.backup_action.blockSignals(False)
+        except Exception as e:
+            print(f"[SmartDefaults] Menü-Sync fehlgeschlagen: {e}")
+
     ### 4. POSITION Für Sprung nach NEULADEN
     def _save_position_for_reload(self, item, final_path, target_page, element_type):
         """
@@ -53143,12 +53512,20 @@ class PDFViewer(QMainWindow):
                 self._save_all_forms(reload_after_save=keep_open)
             elif self.redaction_mode:
                 self._apply_all_redactions_and_save()
-
             return True
-        else:  # 'no'
+
+        if dialog.result_value == "no":
             # Verwerfen: Alle Modi beenden, ohne zu speichern
             self._cleanup_all_modes()
             return True
+
+        # Alles andere = Dialog per X / ESC geschlossen → abbrechen
+        # (kein Speichern, kein Verwerfen, Aktion nicht fortsetzen)
+        print(
+            f"[_prompt_save_before_close] Dialog abgebrochen "
+            f"(result_value={dialog.result_value!r}) – Aktion wird nicht fortgesetzt."
+        )
+        return False
 
     ### 10. Erfolgsmeldung ohne Neuladen der PDF
     def _show_success_dialog_only(self):

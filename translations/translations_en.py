@@ -3461,7 +3461,12 @@ Tip: You can adjust settings in the context menu.
         "ocr_status_done": "OCR complete",
 
         # ============================================
-        # 114. QUIT PROGRAM
+        # 114. Drag & Drop
+        # ============================================
+        "drop_only_first_file": "{0} files dropped – opening only: {1}",
+
+        # ============================================
+        # 115. QUIT PROGRAM
         # ============================================
         "app_quitting": "Quitting program",
 
