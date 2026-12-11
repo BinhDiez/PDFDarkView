@@ -375,6 +375,11 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 ## Version 3.1.0
 
 ### Neu
+- Drag & Drop PDF auf das geöffnete Fenster
+  
+## Version 3.1.0
+
+### Neu
 - Smartes Setzen der für Unterschriften optimierten QSettings bei Erstbenutzung und bei Versionswechsel (die Einstellungen können manuell im Dateinamensdialog angepasst werden)
  Anmerkung: dies ist nur erforderlich wenn mehrere DAU (GF u. BL der LH) am selben Dokument arbeiten / unterschreiben.
 
