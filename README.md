@@ -372,7 +372,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 <details>
 <summary>🔄 Versionsverlauf / Change Log / Lịch sử phiên bản</summary>
 
-## Version 3.1.0
+## Version 3.2.0
 
 ### Neu
 - Drag & Drop PDF auf das geöffnete Fenster
