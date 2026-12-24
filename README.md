@@ -700,35 +700,57 @@ Trình xem PDF, Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Ch�
 
 ### 🇩🇪 Deutsch
 
-PDFDarkView wird unter der MIT-Lizenz veröffentlicht.
+## 📄 Lizenz
 
-Dieses Projekt verwendet verschiedene Open-Source-Bibliotheken und Komponenten von Drittanbietern. Diese Abhängigkeiten unterliegen weiterhin ihren jeweiligen Lizenzen und Copyright-Hinweisen.
+Dieses Projekt steht unter der
+**GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-Die MIT-Lizenz von PDFDarkView gilt ausschließlich für den ursprünglichen Quellcode dieses Projekts und ersetzt oder verändert nicht die Lizenzbedingungen der verwendeten Drittanbieter-Software.
+### Kurz zusammengefasst
 
-Details zu den verwendeten Komponenten und deren jeweiligen Lizenzen befinden sich in der Datei `THIRD_PARTY_LICENSES.md`.
+| | |
+|---|---|
+| ✅ **Nutzung** | frei – privat und kommerziell |
+| ✅ **Änderungen** | erlaubt, müssen aber als solche gekennzeichnet werden |
+| ✅ **Weitergabe** | erlaubt – als Quellcode oder als Binärpaket |
+| ⚠️ **Quellcode-Pflicht** | bei Weitergabe (auch als Web-/Netzwerkdienst) muss der vollständige korrespondierende Quellcode unter AGPL-3.0 bereitgestellt werden |
+| ⚠️ **Keine Zusatzbeschränkungen** | die AGPL-Rechte dürfen nicht eingeschränkt werden |
+| ❌ **Keine Lizenzgebühren** | weder für dich noch für Nutzer |
 
+**Vollständiger Lizenztext:** [`LICENSE`](LICENSE)
+
+**Korrespondierender Quellcode:** dieses Repository
+(`https://github.com/BinhDiez/PDFDarkView`).
+
+**Kontakt für Rückfragen:** über die GitHub-Issues des Projekts.
+
+
+### Was die AGPL-3.0 konkret bedeutet
+
+Die AGPL-3.0 ist eine **freie Copyleft-Lizenz**. Sie erlaubt jedem die
+Nutzung – auch kommerziell – und verlangt keine Lizenzgebühren. Der
+entscheidende Unterschied zu permissiven Lizenzen wie MIT ist: **Wer das
+Programm weitergibt (oder als Netzwerkdienst betreibt), muss den
+vollständigen Quellcode unter denselben Bedingungen offenlegen.**
+
+Das schützt die Freiheit des Projekts dauerhaft: Was einmal AGPL ist,
+bleibt für alle Nutzer offen.
+
+### Drittanbieter-Komponenten
+
+Dieses Projekt bündelt weitere Open-Source-Komponenten (u. a. PySide6,
+PyMuPDF, pypdfium2, qtawesome). Die jeweiligen Lizenzen und
+Copyright-Hinweise sind in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md)
+dokumentiert und gelten zusätzlich zur AGPL-3.0.
 ---
 
 ### 🇬🇧 English
 
-PDFDarkView is released under the MIT License.
-
-This project uses a number of third-party open-source libraries and components. These dependencies remain subject to their own licenses and copyright notices.
-
-The MIT License of PDFDarkView applies only to the original source code of this project and does not replace or modify the license terms of any third-party software.
-
-For details regarding third-party components and their respective licenses, please refer to the `THIRD_PARTY_LICENSES.md` file.
 
 ---
 
 ### 🇻🇳 Tiếng Việt
 
-PDFDarkView được phát hành theo giấy phép MIT.
 
-Giấy phép MIT chỉ áp dụng cho mã nguồn gốc của dự án.
-
-Chi tiết xem trong `THIRD_PARTY_LICENSES.md`.
 
 </details>
 
