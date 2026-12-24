@@ -737,7 +737,8 @@ Chi tiết xem trong `THIRD_PARTY_LICENSES.md`.
 
 <details>
 <summary>🙏 Danksagungen</summary>
----
+
+
 
 PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
 und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
@@ -767,7 +768,11 @@ und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
 👥 Community
 - Den Nutzer:innen, die durch ihre Rückmeldungen zur Stabilität und
   Bedienbarkeit beigetragen haben.
-- Deep Seek für die Übersetzung der GUI Wörterbücher in verschiedene Sprachen.
+  
+🌍 Übersetzungen und Fehlerkorrekturen
+- DeepSeek (KI) – Vollständige Übersetzung der GUI-Wörterbücher in mehr als
+  60 Sprachen.
+- DeepSeek (KI) – Hilfe bei der Korrektur meiner Fehler und viele nützliche Hinweise.
 
 Sollte jemand versehentlich nicht genannt sein: bitte melden –
 die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im
