@@ -737,7 +737,7 @@ Chi tiết xem trong `THIRD_PARTY_LICENSES.md`.
 
 <details>
 <summary>🙏 Danksagungen</summary>
-
+---
 
 PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
 und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
@@ -765,10 +765,9 @@ und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
 - pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
 
 👥 Community
-- Allen, die Issues gemeldet, Pull Requests beigesteuert, Übersetzungen
-  geliefert oder das Projekt durch Feedback und Tests verbessert haben.
 - Den Nutzer:innen, die durch ihre Rückmeldungen zur Stabilität und
   Bedienbarkeit beigetragen haben.
+- Deep Seek für die Übersetzung der GUI Wörterbücher in verschiedene Sprachen.
 
 Sollte jemand versehentlich nicht genannt sein: bitte melden –
 die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im
