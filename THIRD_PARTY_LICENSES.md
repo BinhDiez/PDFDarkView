@@ -8,6 +8,10 @@ Dieses Projekt bündelt die folgenden Bibliotheken von Drittanbietern.
 Die Liste ist informativ und keine Rechtsberatung. Für die verteilten
 Binärpakete gilt die strengste anwendbare Lizenz für das Gesamtwerk.
 
+> **Hinweis:** Das Gesamtwerk (PDF Dark View) steht unter
+> **AGPL-3.0**. Die AGPL-3.0 ist mit allen unten genannten Lizenzen
+> kompatibel. Der korrespondierende Quellcode ist dieses Repository.
+
 ## PyMuPDF (fitz) — AGPL-3.0 or Artifex Commercial
 
 PyMuPDF is dual-licensed under the GNU Affero General Public License v3.0
@@ -40,7 +44,7 @@ MIT License. The bundled icon fonts are under their respective licenses
 (Font Awesome: SIL OFL 1.1; Material Design Icons: Apache-2.0;
 Phosphor: MIT).
 
-Full MIT text: see `LICENSE.txt`.
+Full MIT text: see `licenses/MIT.txt`.
 OFL text: see `licenses/OFL-1.1.txt`.
 Apache text: see `licenses/Apache-2.0.txt`.
 
@@ -64,12 +68,10 @@ Full license text: see `licenses/BSD-3-Clause.txt`.
 
 ## NumPy — BSD-3-Clause
 
-(If bundled via lazy import / PyInstaller collection.)
 Full license text: see `licenses/BSD-3-Clause.txt`.
 
 ## OCRmyPDF — MPL-2.0
 
-(If bundled.)
 Full license text: see `licenses/MPL-2.0.txt`.
 
 ## Tesseract OCR — Apache-2.0
