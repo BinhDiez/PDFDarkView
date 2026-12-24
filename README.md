@@ -734,6 +734,53 @@ Chi tiết xem trong `THIRD_PARTY_LICENSES.md`.
 
 ---
 
+
+<details>
+<summary>🙏 Danksagungen</summary>
+
+
+PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
+und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
+
+📄 PDF-Engine & -Verarbeitung
+- Artifex Software und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz
+  (AGPL-3.0 / kommerzielle Lizenz)
+- pypdfium2-Team – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an
+  PDFium (Chromium-Projekt)
+- PyPDF2-Mitwirkende – PyPDF2 (BSD-3-Clause)
+
+🖥️ GUI & Icons
+- The Qt Company und Qt Contributors – PySide6 / Qt (LGPL-3.0)
+- Spyder Project Contributors – qtawesome (MIT)
+  Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1),
+  Material Design Icons (Apache-2.0), Phosphor (MIT)
+
+🖼️ Bild- & Dokumentverarbeitung
+- Pillow-Mitwirkende – Pillow / PIL (HPND)
+- NumPy-Mitwirkende – NumPy (BSD-3-Clause, sofern gebündelt)
+
+🔍 OCR & Sprachausgabe
+- OCRmyPDF-Mitwirkende – OCRmyPDF (MPL-2.0, sofern gebündelt)
+- Tesseract-OCR-Team – Tesseract (Apache-2.0, externes Binary)
+- pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
+
+👥 Community
+- Allen, die Issues gemeldet, Pull Requests beigesteuert, Übersetzungen
+  geliefert oder das Projekt durch Feedback und Tests verbessert haben.
+- Den Nutzer:innen, die durch ihre Rückmeldungen zur Stabilität und
+  Bedienbarkeit beigetragen haben.
+
+Sollte jemand versehentlich nicht genannt sein: bitte melden –
+die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im
+Repository unter LICENSES/ sowie im Bundle unter „Impressum →
+Third Party Licenses" einsehbar.
+
+© 2026 Toralf Schulz (BinhDiez)
+
+</details>
+
+---
+
 <details>
 <summary>🔒 macOS-Sicherheitshinweis / Gatekeeper Info / Thông báo bảo mật macOS</summary>
 
