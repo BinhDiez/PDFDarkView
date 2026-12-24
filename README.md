@@ -700,8 +700,6 @@ Trình xem PDF, Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Ch�
 
 ### 🇩🇪 Deutsch
 
-## 📄 Lizenz
-
 Dieses Projekt steht unter der
 **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
@@ -787,10 +785,31 @@ und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
 - Tesseract-OCR-Team – Tesseract (Apache-2.0, externes Binary)
 - pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
 
-👥 Community
-- Den Nutzer:innen, die durch ihre Rückmeldungen zur Stabilität und
-  Bedienbarkeit beigetragen haben.
-  
+PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
+und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
+
+📄 PDF-Engine & -Verarbeitung
+- Artifex Software und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz
+  (AGPL-3.0 / kommerzielle Lizenz)
+- pypdfium2-Team – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an
+  PDFium (Chromium-Projekt)
+- PyPDF2-Mitwirkende – PyPDF2 (BSD-3-Clause)
+
+🖥️ GUI & Icons
+- The Qt Company und Qt Contributors – PySide6 / Qt (LGPL-3.0)
+- Spyder Project Contributors – qtawesome (MIT)
+  Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1),
+  Material Design Icons (Apache-2.0), Phosphor (MIT)
+
+🖼️ Bild- & Dokumentverarbeitung
+- Pillow-Mitwirkende – Pillow / PIL (HPND)
+- NumPy-Mitwirkende – NumPy (BSD-3-Clause, sofern gebündelt)
+
+🔍 OCR & Sprachausgabe
+- OCRmyPDF-Mitwirkende – OCRmyPDF (MPL-2.0, sofern gebündelt)
+- Tesseract-OCR-Team – Tesseract (Apache-2.0, externes Binary)
+- pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
+
 🌍 Übersetzungen und Fehlerkorrekturen
 - DeepSeek (KI) – Vollständige Übersetzung der GUI-Wörterbücher in mehr als
   60 Sprachen.
