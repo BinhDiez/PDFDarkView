@@ -3,7 +3,7 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-lightgrey)](https://github.com/BinhDiez/PDFDarkView/releases)
 [![Latest Release](https://img.shields.io/github/v/release/BinhDiez/PDFDarkView)](https://github.com/BinhDiez/PDFDarkView/releases)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
 <p align="left">
   <img src="https://github.com/user-attachments/assets/bc440bc9-2def-404b-ad51-142cae26dc19" alt="PDFDarkView Logo" width="260">
@@ -16,23 +16,6 @@
   <a href="#lang-en">🇬🇧 English</a> •
   <a href="#lang-vi">🇻🇳 Tiếng Việt</a>
 </h2>
-
-## 📋 Inhaltsverzeichnis / Table of Contents / Mục lục
-
-- [🇩🇪 Deutsch – Beschreibung, Funktionen, Barrierefreiheit](#lang-de)
-- [🇬🇧 English – Description, Features, Accessibility](#lang-en)
-- [🇻🇳 Tiếng Việt – Mô tả, Tính năng, Hỗ trợ tiếp cận](#lang-vi)
-- [🔄 Versionsverlauf / Changelog / Lịch sử phiên bản](#changelog)
-- [🖥️ Unterstützte Plattformen / Supported platforms](#platforms)
-- [📸 Screenshots](#screenshots)
-- [🌐 Verfügbare GUI-Sprachen / Available GUI languages](#gui-languages)
-- [🔍 Suchbegriffe / Keywords / Từ khóa](#keywords)
-- [🛡️ Lizenzen / Licenses / Giấy phép](#licenses)
-- [🙏 Danksagungen / Credits / Lời cảm ơn](#credits)
-- [🔒 macOS-Sicherheitshinweis / Gatekeeper Info](#gatekeeper)
-- [🖥️ Download-Info / Download information](#download)
-- [🔑 7z-Passwort / 7z password](#password)
-- [🤝 Beitragen / Contributing](#contributing)
 
 ---
 
@@ -401,7 +384,8 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 <details>
 <summary>🔄 Versionsverlauf / Changelog / Lịch sử phiên bản</summary>
 
-## Version 3.2.0
+<details open>
+<summary><strong>Version 3.2.0</strong></summary>
 
 ### ⚖️ Lizenzwechsel / License change / Thay đổi giấy phép
 
@@ -414,9 +398,8 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - **Infofenster**: Lizenzhinweis und Danksagungen überarbeitet (hart codiert DE + EN, Button zum Öffnen des `licenses`-Ordners)
 - **Drag & Drop**: PDF auf das geöffnete Fenster und die Zeichenfläche ziehen
 
----
+</details>
 
-<a id="changelog-3-1-0"></a>
 <details>
 <summary><strong>Version 3.1.0</strong></summary>
 
@@ -622,31 +605,58 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 
 ---
 
+<a id="system-requirements"></a>
+<details>
+<summary>💻 Getestete Systemumgebungen / Tested environments / Môi trường đã kiểm thử</summary>
+
+> ℹ️ **Hinweis:** Dies sind die Umgebungen, in denen PDFDarkView getestet wurde – **keine garantierten Mindestanforderungen**. Andere Systeme können ebenfalls funktionieren.
+>
+> **Note:** These are the environments in which PDFDarkView has been tested – **not guaranteed minimum requirements**. Other systems may also work.
+>
+> **Lưu ý:** Đây là các môi trường mà PDFDarkView đã được kiểm thử – **không phải yêu cầu tối thiểu được đảm bảo**. Các hệ thống khác cũng có thể hoạt động.
+
+| Komponente / Component / Thành phần | Getestet / Tested / Đã kiểm thử |
+|-------------------------------------|----------------------------------|
+| 🍎 macOS (Intel, x86_64) | macOS 10.15 Catalina |
+| 🍎 macOS (Apple Silicon, arm64) | macOS 26 Tahoe (M4) |
+| 🪟 Windows (x86_64) | Windows 11 (in VMware) |
+| 🪟 Windows on ARM | ❌ nicht unterstützt / not supported |
+| 🐍 Python | 3.12.12 |
+| 💾 RAM | nicht spezifiziert / not specified / không xác định |
+
+</details>
+
+---
+
 <a id="screenshots"></a>
 <details>
 <summary>📸 Screenshots / Ảnh chụp màn hình</summary>
 
-### PDF bearbeiten / Insert (Dark Mode / Light Mode)
+### 📝 PDF bearbeiten · Edit PDF · Chỉnh sửa PDF
 
-![PDF Edit Dark Mode](docs/screenshots/ScreenShot11.png)
+**Dark Mode · Chế độ tối**
 
-![PDF Edit Light Mode](docs/screenshots/ScreenShot12.png)
+![PDF bearbeiten (Dark Mode) – Edit PDF (Dark Mode) – Chỉnh sửa PDF (Chế độ tối)](docs/screenshots/ScreenShot11.png)
 
-### Über PDFDarkView / About PDFDarkView
+**Light Mode · Chế độ sáng**
 
-![About Dialog](docs/screenshots/ScreenShot1.png)
+![PDF bearbeiten (Light Mode) – Edit PDF (Light Mode) – Chỉnh sửa PDF (Chế độ sáng)](docs/screenshots/ScreenShot12.png)
 
-### OCR-Einstellungen / OCR Settings
+### ℹ️ Über PDFDarkView · About PDFDarkView · Giới thiệu PDFDarkView
 
-![OCR Settings](docs/screenshots/ScreenShot9.png)
+![Über PDFDarkView – About PDFDarkView – Giới thiệu PDFDarkView](docs/screenshots/ScreenShot1.png)
 
-### OCR-Textfenster / OCR Text Window
+### 🔍 OCR-Einstellungen · OCR Settings · Cài đặt OCR
 
-![OCR Text Window](docs/screenshots/ScreenShot3.png)
+![OCR-Einstellungen – OCR Settings – Cài đặt OCR](docs/screenshots/ScreenShot9.png)
 
-### Passwortverwaltung / Password Manager
+### 📄 OCR-Textfenster · OCR Text Window · Cửa sổ văn bản OCR
 
-![Password Manager](docs/screenshots/ScreenShot8.png)
+![OCR-Textfenster – OCR Text Window – Cửa sổ văn bản OCR](docs/screenshots/ScreenShot3.png)
+
+### 🔑 Passwortverwaltung · Password Manager · Quản lý mật khẩu
+
+![Passwortverwaltung – Password Manager – Quản lý mật khẩu](docs/screenshots/ScreenShot8.png)
 
 </details>
 
@@ -748,17 +758,26 @@ Sao chép tệp `translations_Suffix.py` mong muốn vào thư mục `translatio
 <details>
 <summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
 
-### 🇩🇪 Deutsch
+<details>
+<summary>🇩🇪 Deutsch</summary>
 
 PDF Viewer, PDF Betrachter, PDF Reader, PDF Editor, PDF bearbeiten, PDF bearbeiten kostenlos, Open Source PDF, kostenlose PDF-Software, OCR, Texterkennung, Dokumentenerkennung, gescannte Dokumente erkennen, PDF durchsuchbar machen, PDF zusammenführen, PDF optimieren, PDF komprimieren, PDF in PDF/A umwandeln, PDF zuschneiden, PDF drehen, Seiten extrahieren, Seiten löschen, Seiten verschieben, Ankreuzen, Bilder einfügen, Formen einfügen, Text einfügen, Unterschrift einfügen, Wasserzeichen einfügen, PDF schwärzen, Dokumente anonymisieren, PDF Signatur, PDF unterschreiben, Metadaten bearbeiten, PDF vorlesen, Text-to-Speech, Barrierefreiheit, Sehbehinderung, Screenreader, Sprachausgabe, Dark Mode, Light Mode, Dunkelmodus, PDF-Software Windows, PDF-Software macOS, Tesseract OCR, GUI-Übersetzung, mehrsprachige Benutzeroberfläche.
 
-### 🇬🇧 English
+</details>
+
+<details>
+<summary>🇬🇧 English</summary>
 
 PDF Viewer, PDF Reader, PDF Editor, Edit PDF, Free PDF Editor, Open Source PDF, Free PDF Software, OCR, Text Recognition, Document Recognition, Recognize Scanned Documents, Make PDF Searchable, Merge PDFs, Optimize PDFs, Compress PDFs, Convert PDF to PDF/A, Crop PDF, Rotate PDF, Extract Pages, Delete Pages, Move Pages, Add Checkmarks, Insert Images, Insert Shapes, Insert Text, Insert Signature, Insert Watermark, Redact PDF, Anonymize Documents, PDF Signature, Sign PDF, Edit Metadata, Read PDF Aloud, Text-to-Speech, Accessibility, Visual Impairment, Screen Reader, Speech Output, Dark Mode, Light Mode, PDF Software for Windows, PDF Software for macOS, Tesseract OCR, GUI Translation, Multilingual User Interface.
 
-### 🇻🇳 Tiếng Việt
+</details>
+
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
 
 Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Chỉnh sửa PDF, Chỉnh sửa PDF miễn phí, PDF mã nguồn mở, Phần mềm PDF miễn phí, OCR, Nhận dạng văn bản, Nhận dạng tài liệu, Nhận dạng tài liệu được quét, Làm cho PDF có thể tìm kiếm, Gộp PDF, Tối ưu PDF, Nén PDF, Chuyển PDF sang PDF/A, Cắt PDF, Xoay PDF, Trích xuất trang, Xóa trang, Di chuyển trang, Thêm dấu kiểm, Chèn hình ảnh, Chèn hình dạng, Chèn văn bản, Chèn chữ ký, Chèn hình mờ, Che thông tin PDF, Ẩn danh tài liệu, Chữ ký PDF, Ký PDF, Chỉnh sửa siêu dữ liệu, Đọc PDF thành tiếng, Chuyển văn bản thành giọng nói, Hỗ trợ tiếp cận, Khiếm thị, Trình đọc màn hình, Đầu ra giọng nói, Chế độ tối, Chế độ sáng, Phần mềm PDF cho Windows, Phần mềm PDF cho macOS, Tesseract OCR, Dịch giao diện đồ họa, Giao diện người dùng đa ngôn ngữ.
+
+</details>
 
 </details>
 
@@ -768,7 +787,8 @@ Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Chỉnh sửa PDF, 
 <details>
 <summary>🛡️ Lizenzen / Licenses / Giấy phép</summary>
 
-### 🇩🇪 Deutsch
+<details>
+<summary>🇩🇪 Deutsch</summary>
 
 Dieses Projekt steht unter der **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
@@ -807,9 +827,10 @@ Das schützt die Freiheit des Projekts dauerhaft: Was einmal AGPL ist, bleibt f�
 
 Dieses Projekt bündelt weitere Open-Source-Komponenten (u. a. PySide6, PyMuPDF, pypdfium2, qtawesome). Die jeweiligen Lizenzen und Copyright-Hinweise sind in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) dokumentiert und gelten zusätzlich zur AGPL-3.0.
 
----
+</details>
 
-### 🇬🇧 English
+<details>
+<summary>🇬🇧 English</summary>
 
 This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** starting from version 3.2.0.
 
@@ -852,9 +873,10 @@ This protects the project's freedom permanently: once AGPL, always open for all 
 
 This project bundles additional open-source components (including PySide6, PyMuPDF, pypdfium2, qtawesome). Their respective licenses and copyright notices are documented in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) and apply in addition to the AGPL-3.0.
 
----
+</details>
 
-### 🇻🇳 Tiếng Việt
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
 
 Dự án này được cấp phép theo **GNU Affero General Public License v3.0 (AGPL-3.0)** kể từ phiên bản 3.2.0.
 
@@ -899,13 +921,16 @@ Dự án này đóng gói thêm các thành phần mã nguồn mở (bao gồm P
 
 </details>
 
+</details>
+
 ---
 
 <a id="credits"></a>
 <details>
 <summary>🙏 Danksagungen / Credits / Lời cảm ơn</summary>
 
-### 🇩🇪 Deutsch
+<details>
+<summary>🇩🇪 Deutsch</summary>
 
 PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
 
@@ -937,7 +962,10 @@ PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen und ihre
 
 > Sollte jemand versehentlich nicht genannt sein: bitte melden – die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im Repository unter `licenses/` sowie im Bundle unter „Impressum → Third Party Licenses" einsehbar.
 
-### 🇬🇧 English
+</details>
+
+<details>
+<summary>🇬🇧 English</summary>
 
 PDF Dark View would not be possible without the work of many open-source developers and their communities. Warm thanks go to:
 
@@ -969,7 +997,10 @@ PDF Dark View would not be possible without the work of many open-source develop
 
 > If anyone is missing by mistake: please let us know – the list will gladly be extended. The complete license texts are available in the repository under `licenses/` and in the bundle under "About → Third Party Licenses".
 
-### 🇻🇳 Tiếng Việt
+</details>
+
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
 
 PDF Dark View sẽ không thể thành hiện thực nếu không có công sức của nhiều nhà phát triển mã nguồn mở và cộng đồng của họ. Xin chân thành cảm ơn:
 
@@ -1003,13 +1034,16 @@ PDF Dark View sẽ không thể thành hiện thực nếu không có công sứ
 
 </details>
 
+</details>
+
 ---
 
 <a id="gatekeeper"></a>
 <details>
 <summary>🔒 macOS-Sicherheitshinweis / Gatekeeper Info / Thông báo bảo mật macOS</summary>
 
-### 🇩🇪 Deutsch
+<details>
+<summary>🇩🇪 Deutsch</summary>
 
 PDFDarkView ist derzeit **nicht** mit einem Apple-Developer-Zertifikat signiert. Beim ersten Start kann macOS Gatekeeper die Ausführung blockieren.
 
@@ -1030,7 +1064,10 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 
 > Den Pfad zur Datei bitte anpassen.
 
-### 🇬🇧 English
+</details>
+
+<details>
+<summary>🇬🇧 English</summary>
 
 PDFDarkView is currently **not** signed with an Apple Developer certificate. When starting the app for the first time, macOS Gatekeeper may block the app from running.
 
@@ -1051,7 +1088,10 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 
 > Please adjust the file path accordingly.
 
-### 🇻🇳 Tiếng Việt
+</details>
+
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
 
 PDFDarkView hiện **chưa** được ký bằng chứng chỉ Apple Developer. Khi khởi động ứng dụng lần đầu tiên, macOS Gatekeeper có thể chặn không cho ứng dụng chạy.
 
@@ -1071,6 +1111,8 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 ```
 
 > Vui lòng điều chỉnh đường dẫn đến tệp cho phù hợp.
+
+</details>
 
 </details>
 
@@ -1115,7 +1157,8 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 <details>
 <summary>🤝 Beitragen / Contributing / Đóng góp</summary>
 
-### 🇩🇪 Deutsch
+<details>
+<summary>🇩🇪 Deutsch</summary>
 
 Beiträge sind willkommen! Du kannst:
 
@@ -1126,7 +1169,10 @@ Beiträge sind willkommen! Du kannst:
 
 Bitte prüfe vorher die vorhandenen Issues, um Doppelarbeit zu vermeiden.
 
-### 🇬🇧 English
+</details>
+
+<details>
+<summary>🇬🇧 English</summary>
 
 Contributions are welcome! You can:
 
@@ -1137,7 +1183,10 @@ Contributions are welcome! You can:
 
 Please check existing issues first to avoid duplicate work.
 
-### 🇻🇳 Tiếng Việt
+</details>
+
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
 
 Chúng tôi hoan nghênh mọi đóng góp! Bạn có thể:
 
@@ -1150,6 +1199,66 @@ Vui lòng kiểm tra các issue hiện có trước để tránh làm trùng l�
 
 </details>
 
+</details>
+
 ---
 
 © 2026 Toralf Schulz (BinhDiez)
+```
+
+---
+
+📋 Änderungsübersicht
+
+Was Wo
+❌ TOC entfernt ganz oben (zwischen Sprachwahl und DE-Block)
+✅ Nested <details> pro Sprache Keywords, Licenses, Credits, Gatekeeper, Contributing
+✅ Systemumgebungen (neu) nach „Unterstützte Plattformen", mit deinen Angaben
+✅ Screenshots trilingual Titel + Alt-Text in DE/EN/VI
+✅ Badge Python 3.12 statt „3.10+" (du hast 3.12.12 getestet)
+✅ Changelog 3.2.0 aufgeklappt (open) damit der wichtigste Eintrag sofort sichtbar ist
+
+---
+
+🔍 Was sich bei den Sprachen-Sektionen ändert
+
+Vorher (Keywords, Licenses, Credits, Gatekeeper, Contributing):
+
+```
+<details>
+<summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
+
+### 🇩🇪 Deutsch
+[Text]
+
+### 🇬🇧 English
+[Text]
+
+### 🇻🇳 Tiếng Việt
+[Text]
+
+</details>
+```
+
+Jetzt:
+
+```
+<details>
+<summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
+
+<details>
+<summary>🇩🇪 Deutsch</summary>
+[Text]
+</details>
+
+<details>
+<summary>🇬🇧 English</summary>
+[Text]
+</details>
+
+<details>
+<summary>🇻🇳 Tiếng Việt</summary>
+[Text]
+</details>
+
+</details>
