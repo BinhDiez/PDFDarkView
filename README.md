@@ -374,6 +374,13 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 ## Version 3.2.0
 
+3.2.0 (Lizenzwechsel)
+
+- Lizenzwechsel: Das Projekt steht ab dieser Version unter der GNU Affero General Public License v3.0 (AGPL-3.0) statt der bisherigen Lizenz.
+Grund: PyMuPDF (AGPL-3.0) ist integraler Bestandteil de PDF-Verarbeitung. Die AGPL-3.0-Pflichten gelten für das Gesamtwerk; die Umstellung stellt die rechtliche Konsistenz her.
+Der vollständige Quellcode ist im Repository verfügbar.
+- Infofenster: Lizenzhinweis und Danksagungen angepasst
+
 ### Neu
 - Drag & Drop PDF auf das geöffnete Fenster
   
