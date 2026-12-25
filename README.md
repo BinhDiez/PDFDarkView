@@ -1,5 +1,10 @@
 # PDFDarkView – PDF Editing Made Easy (Open Source)
 
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-lightgrey)](https://github.com/BinhDiez/PDFDarkView/releases)
+[![Latest Release](https://img.shields.io/github/v/release/BinhDiez/PDFDarkView)](https://github.com/BinhDiez/PDFDarkView/releases)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
 <p align="left">
   <img src="https://github.com/user-attachments/assets/bc440bc9-2def-404b-ad51-142cae26dc19" alt="PDFDarkView Logo" width="260">
 </p>
@@ -12,6 +17,23 @@
   <a href="#lang-vi">🇻🇳 Tiếng Việt</a>
 </h2>
 
+## 📋 Inhaltsverzeichnis / Table of Contents / Mục lục
+
+- [🇩🇪 Deutsch – Beschreibung, Funktionen, Barrierefreiheit](#lang-de)
+- [🇬🇧 English – Description, Features, Accessibility](#lang-en)
+- [🇻🇳 Tiếng Việt – Mô tả, Tính năng, Hỗ trợ tiếp cận](#lang-vi)
+- [🔄 Versionsverlauf / Changelog / Lịch sử phiên bản](#changelog)
+- [🖥️ Unterstützte Plattformen / Supported platforms](#platforms)
+- [📸 Screenshots](#screenshots)
+- [🌐 Verfügbare GUI-Sprachen / Available GUI languages](#gui-languages)
+- [🔍 Suchbegriffe / Keywords / Từ khóa](#keywords)
+- [🛡️ Lizenzen / Licenses / Giấy phép](#licenses)
+- [🙏 Danksagungen / Credits / Lời cảm ơn](#credits)
+- [🔒 macOS-Sicherheitshinweis / Gatekeeper Info](#gatekeeper)
+- [🖥️ Download-Info / Download information](#download)
+- [🔑 7z-Passwort / 7z password](#password)
+- [🤝 Beitragen / Contributing](#contributing)
+
 ---
 
 <a id="lang-de"></a>
@@ -22,12 +44,11 @@
 
 **PDFDarkView** ist ein kostenloser Open-Source-PDF-Viewer und PDF-Editor für **macOS und Windows** mit OCR, Barrierefreiheitsfunktionen, Text-to-Speech, Mehrsprachigkeit und umfangreichen Werkzeugen zur PDF-Bearbeitung.
 
-Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonvertierung, Barrierefreiheit und PDF-Optimierung in einer einzigen Software, für den täglichen Einsatz.  Entwickelt für Nutzer mit und ohne Sehbeeinträchtigungen.
+Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonvertierung, Barrierefreiheit und PDF-Optimierung in einer einzigen Anwendung – für den täglichen Einsatz. Sie wurde für Nutzer:innen mit und ohne Sehbeeinträchtigungen entwickelt.
 
+## Funktionen
 
-# Funktionen
-
-## Kernfunktionen
+### Kernfunktionen
 
 | Funktion | Beschreibung |
 |----------|--------------|
@@ -39,11 +60,11 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 | Textfenster | Extrahierten Dokumenttext anzeigen |
 | Dark Mode & Light Mode | Angenehme Darstellung in jeder Umgebung |
 | Mehrsprachige Oberfläche | Verfügbar in 64 Sprachen |
-| Barrierefreiheit | Optimiert für sehbehinderte und blinde Nutzer |
+| Barrierefreiheit | Optimiert für sehbehinderte und blinde Nutzer:innen |
 
-## Bearbeitungswerkzeuge
+### Bearbeitungswerkzeuge
 
-### Elemente einfügen
+#### Elemente einfügen
 
 - Text
 - Bild
@@ -57,12 +78,12 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - Text-Wasserzeichen
 - Bild-Wasserzeichen
 
-### Redaktion (Schwärzen)
+#### Redaktion (Schwärzen)
 
 - Schwarze Schwärzung
 - Weiße Schwärzung
 
-## Seitenverwaltung
+### Seitenverwaltung
 
 - Seite drehen
 - Alle Seiten drehen
@@ -75,7 +96,7 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - Seitengröße ändern
 - N-Up (mehrere Seiten pro Blatt)
 
-## PDF-Verarbeitung
+### PDF-Verarbeitung
 
 - PDFs zusammenführen
 - PDFs überlagern
@@ -85,7 +106,7 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - In PDF/A konvertieren
 - Dokumente schützen
 
-## Export & Konvertierung
+### Export & Konvertierung
 
 - Apple Pages
 - DOCX
@@ -93,14 +114,14 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - Seiten als Bilder exportieren
 - Eingebettete Bilder extrahieren
 
-## Metadaten
+### Metadaten
 
 - Metadaten anzeigen
 - Metadaten bearbeiten
 
-## Einstellungen
+### Einstellungen
 
-### Allgemein
+#### Allgemein
 
 - OCR-Konfiguration
 - Text-to-Speech-Einstellungen
@@ -109,13 +130,13 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - Backup-Einstellungen
 - Dateinamenformatierung
 
-### Darstellung
+#### Darstellung
 
 - Dark Mode
 - Farbumkehr
 - Einstellbarer Graustufen-Schwellwert
 
-### Konfiguration
+#### Konfiguration
 
 - Exporteinstellungen
 - Importeinstellungen
@@ -131,20 +152,24 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 - Große Zoomstufen
 - Vollständige Tastaturbedienung
 - Mehrsprachige Benutzeroberfläche
+
 </details>
 
 ---
 
 <a id="lang-en"></a>
-## Description
 <details>
 <summary><strong>🇬🇧 English</strong></summary>
 
+## Description
+
 **PDFDarkView** is a free open-source PDF viewer and editor for **macOS and Windows**, featuring OCR, accessibility tools, text-to-speech, multilingual support, and a comprehensive set of PDF editing features.
 
-It combines PDF viewing, editing, OCR text recognition, document conversion, accessibility enhancements, and PDF optimization into a single application for everyday use and users with visual impairments.
+It combines PDF viewing, editing, OCR text recognition, document conversion, accessibility features, and PDF optimization into a single application – designed for everyday use by users with and without visual impairments.
 
-## Core Features
+## Features
+
+### Core Features
 
 | Feature | Description |
 |---------|-------------|
@@ -158,9 +183,9 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 | Multilingual Interface | Available in 64 languages |
 | Accessibility | Optimized for visually impaired and blind users |
 
-## Editing Tools
+### Editing Tools
 
-### Insert Elements
+#### Insert Elements
 
 - Text
 - Image
@@ -174,12 +199,12 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Text watermark
 - Image watermark
 
-### Redaction
+#### Redaction
 
 - Black redaction
 - White redaction
 
-## Page Management
+### Page Management
 
 - Rotate pages
 - Rotate all pages
@@ -191,7 +216,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Resize pages
 - N-Up layout
 
-## PDF Processing
+### PDF Processing
 
 - Merge PDFs
 - Overlay PDFs
@@ -201,7 +226,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Convert to PDF/A
 - Protect documents
 
-## Export & Conversion
+### Export & Conversion
 
 - Apple Pages
 - DOCX
@@ -209,14 +234,14 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Export pages as images
 - Extract embedded images
 
-## Metadata
+### Metadata
 
 - View metadata
 - Edit metadata
 
-## Settings
+### Settings
 
-### General
+#### General
 
 - OCR configuration
 - Text-to-Speech settings
@@ -225,13 +250,13 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Backup settings
 - Filename formatting
 
-### Appearance
+#### Appearance
 
 - Dark Mode
 - Color inversion
 - Adjustable grayscale threshold
 
-### Configuration
+#### Configuration
 
 - Export settings
 - Import settings
@@ -253,15 +278,18 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 ---
 
 <a id="lang-vi"></a>
-## Mô tả
 <details>
 <summary><strong>🇻🇳 Tiếng Việt</strong></summary>
 
+## Mô tả
+
 **PDFDarkView** là trình xem và chỉnh sửa PDF mã nguồn mở miễn phí dành cho **macOS và Windows**, tích hợp OCR, các tính năng hỗ trợ tiếp cận, chuyển văn bản thành giọng nói, hỗ trợ đa ngôn ngữ và bộ công cụ chỉnh sửa PDF đầy đủ.
 
-Ứng dụng kết hợp xem PDF, chỉnh sửa, nhận dạng văn bản OCR, chuyển đổi tài liệu, cải thiện khả năng tiếp cận và tối ưu hóa PDF trong một phần mềm duy nhất.
+Ứng dụng kết hợp xem PDF, chỉnh sửa, nhận dạng văn bản OCR, chuyển đổi tài liệu, các tính năng hỗ trợ tiếp cận và tối ưu hóa PDF trong một ứng dụng duy nhất – được thiết kế cho người dùng có và không có khiếm khuyết về thị giác.
 
-## Tính năng chính
+## Tính năng
+
+### Tính năng chính
 
 | Tính năng | Mô tả |
 |-----------|------|
@@ -275,9 +303,9 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 | Giao diện đa ngôn ngữ | Hỗ trợ 64 ngôn ngữ |
 | Hỗ trợ tiếp cận | Tối ưu cho người khiếm thị và mù |
 
-## Công cụ chỉnh sửa
+### Công cụ chỉnh sửa
 
-### Chèn thành phần
+#### Chèn thành phần
 
 - Văn bản
 - Hình ảnh
@@ -291,12 +319,12 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Watermark văn bản
 - Watermark hình ảnh
 
-### Che nội dung
+#### Che nội dung
 
 - Che màu đen
 - Che màu trắng
 
-## Quản lý trang
+### Quản lý trang
 
 - Xoay trang
 - Xoay toàn bộ trang
@@ -308,7 +336,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Thay đổi kích thước trang
 - N-Up
 
-## Xử lý PDF
+### Xử lý PDF
 
 - Gộp PDF
 - Chồng PDF
@@ -318,7 +346,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Chuyển sang PDF/A
 - Bảo vệ tài liệu
 
-## Xuất & Chuyển đổi
+### Xuất & Chuyển đổi
 
 - Apple Pages
 - DOCX
@@ -326,14 +354,14 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Xuất trang thành hình ảnh
 - Trích xuất hình ảnh nhúng
 
-## Siêu dữ liệu
+### Siêu dữ liệu
 
 - Xem siêu dữ liệu
 - Chỉnh sửa siêu dữ liệu
 
-## Cài đặt
+### Cài đặt
 
-### Chung
+#### Chung
 
 - Cấu hình OCR
 - Cài đặt Text-to-Speech
@@ -342,13 +370,13 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 - Cài đặt sao lưu
 - Định dạng tên tệp
 
-### Hiển thị
+#### Hiển thị
 
 - Chế độ tối
 - Đảo màu
 - Ngưỡng thang xám có thể điều chỉnh
 
-### Cấu hình
+#### Cấu hình
 
 - Cài đặt xuất
 - Cài đặt nhập
@@ -369,121 +397,140 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 ---
 
+<a id="changelog"></a>
 <details>
-<summary>🔄 Versionsverlauf / Change Log / Lịch sử phiên bản</summary>
+<summary>🔄 Versionsverlauf / Changelog / Lịch sử phiên bản</summary>
 
 ## Version 3.2.0
 
-3.2.0 (Lizenzwechsel)
+### ⚖️ Lizenzwechsel / License change / Thay đổi giấy phép
 
-- Lizenzwechsel: Das Projekt steht ab dieser Version unter der GNU Affero General Public License v3.0 (AGPL-3.0) statt der bisherigen Lizenz.
-Grund: PyMuPDF (AGPL-3.0) ist integraler Bestandteil de PDF-Verarbeitung. Die AGPL-3.0-Pflichten gelten für das Gesamtwerk; die Umstellung stellt die rechtliche Konsistenz her.
-Der vollständige Quellcode ist im Repository verfügbar.
-- Infofenster: Lizenzhinweis und Danksagungen angepasst
+- **Lizenzwechsel**: Das Projekt steht ab dieser Version unter der **GNU Affero General Public License v3.0 (AGPL-3.0)** statt der bisherigen Lizenz.
+- **Grund**: PyMuPDF (AGPL-3.0) ist integraler Bestandteil der PDF-Verarbeitung. Die AGPL-3.0-Pflichten gelten für das Gesamtwerk; die Umstellung stellt die rechtliche Konsistenz her.
+- Der vollständige Quellcode ist im Repository verfügbar.
 
-### Neu
-- Drag & Drop PDF auf das geöffnete Fenster
-  
-## Version 3.1.0
+### ✨ Neu
 
-### Neu
+- **Infofenster**: Lizenzhinweis und Danksagungen überarbeitet (hart codiert DE + EN, Button zum Öffnen des `licenses`-Ordners)
+- **Drag & Drop**: PDF auf das geöffnete Fenster und die Zeichenfläche ziehen
+
+---
+
+<a id="changelog-3-1-0"></a>
+<details>
+<summary><strong>Version 3.1.0</strong></summary>
+
+### ✨ Neu
+
 - Smartes Setzen der für Unterschriften optimierten QSettings bei Erstbenutzung und bei Versionswechsel (die Einstellungen können manuell im Dateinamensdialog angepasst werden)
- Anmerkung: dies ist nur erforderlich wenn mehrere DAU (GF u. BL der LH) am selben Dokument arbeiten / unterschreiben.
 
-## Version 3.0.0
+> Anmerkung: Dies ist nur erforderlich, wenn mehrere DAU (GF u. BL der LH) am selben Dokument arbeiten / unterschreiben.
 
-### Neu
+</details>
 
-- PyQt5 --> PySide6
+<details>
+<summary><strong>Version 3.0.0</strong></summary>
+
+### ✨ Neu
+
+- PyQt5 → PySide6
 - Poppler vollständig entfernt und durch pdfium2 ersetzt
-- PDF Seiten als JPG/PNG exportieren geht jetzt auch unter Windows
+- PDF-Seiten als JPG/PNG exportieren geht jetzt auch unter Windows
 - Aktualisierung der Begleitdokumente (Lizenztexte) im Repo und im Bundle
 - Impressum mit Verweis auf alle Third Party Licenses
 
-## Version 2.6.2
+</details>
 
-### Dateinamen-Verwaltung & Speicherverhalten
+<details>
+<summary><strong>Version 2.6.2</strong></summary>
 
 ### Neu
 
-· Kein Backup wenn Quelldatei nach dem Speichern löschen ausgewählt wurde.
-· Trennzeichen: "" wurde in den Dateinamens-Einstellungen entfernt um die Verwendung von Suffixen immer sicherzustellen.
+- Kein Backup, wenn „Quelldatei nach dem Speichern löschen" ausgewählt wurde
+- Trennzeichen: `""` wurde in den Dateinamens-Einstellungen entfernt, um die Verwendung von Suffixen immer sicherzustellen
 
-⚠️ Hinweise für Anwender
+### ⚠️ Hinweise für Anwender
 
-- Die Option „Quelldatei nach dem Speichern löschen" ignoriert jetzt die Backup-Einstellung für nicht destruktive Veränderungen (Einfügungen ...), weil dies dem Ziel der Einstellung (keine Dateivermehrung) widersprechen würde.
-- Bei destruktiven Änderungen werden weiterhin Backups erzeugt, wenn Backup aktiviert ist.
+- Die Option „Quelldatei nach dem Speichern löschen" ignoriert jetzt die Backup-Einstellung für nicht destruktive Veränderungen (Einfügungen …), weil dies dem Ziel der Einstellung (keine Dateivermehrung) widersprechen würde
+- Bei destruktiven Änderungen werden weiterhin Backups erzeugt, wenn Backup aktiviert ist
 
 ### Verbesserungen
 
 - Robustere Erkennung der verwendbaren Stimmen für die ergänzende Sprachausgabe (jetzt auch für Windows)
-- Menüleistendesign für Windows verbessert (Mac bereits optimal) 
+- Menüleistendesign für Windows verbessert (Mac bereits optimal)
 
-## Version 2.6.1
+</details>
 
-### Dateinamen-Verwaltung & Speicherverhalten
+<details>
+<summary><strong>Version 2.6.1</strong></summary>
 
 ### Neu
 
-- Quelldatei nach dem Speichern löschen (optional)
-- Neue Auswahl „Position" für den Benutzernamen im Suffix:
-- Neue Option „Namen aus vorheriger Datei übernehmen" 
-- Bearbeitung von PW geschützten Dokumenten mit anschließender Wiederverschlüsselung
+- **Quelldatei nach dem Speichern löschen** (optional)
+- Neue Auswahl „Position" für den Benutzernamen im Suffix
+- Neue Option „Namen aus vorheriger Datei übernehmen"
+- Bearbeitung von PW-geschützten Dokumenten mit anschließender Wiederverschlüsselung
 - Metadaten werden bei allen Änderungen ergänzt
 
-⚠️ Hinweise für Anwender
+### ⚠️ Hinweise für Anwender
 
-· Die Option „Quelldatei nach dem Speichern löschen" sollte nur in Kombination mit deaktiviertem Backup verwendet werden. Sonst entsteht bei jedem Speichervorgang zusätzlich eine Backup-Datei, was dem Ziel der Bereinigung widerspricht.
-· Die Option „Namen aus vorheriger Datei übernehmen" funktioniert nur zuverlässig, wenn der Separator nicht auf „kein Trennzeichen" gesetzt ist.
-· Bei erstmaliger Nutzung der Akkumulations-Funktion werden noch keine Vorgängernamen erkannt – die Liste filename/known_usernames füllt sich ab der ersten Speicherung mit aktivierter Option.
+- Die Option „Quelldatei nach dem Speichern löschen" sollte nur in Kombination mit deaktiviertem Backup verwendet werden. Sonst entsteht bei jedem Speichervorgang zusätzlich eine Backup-Datei, was dem Ziel der Bereinigung widerspricht
+- Die Option „Namen aus vorheriger Datei übernehmen" funktioniert nur zuverlässig, wenn der Separator nicht auf „kein Trennzeichen" gesetzt ist
+- Bei erstmaliger Nutzung der Akkumulations-Funktion werden noch keine Vorgängernamen erkannt – die Liste `filename/known_usernames` füllt sich ab der ersten Speicherung mit aktivierter Option
 
-🧪 Bekannte Einschränkungen
+### 🧪 Bekannte Einschränkungen
 
-· Auf Netzwerkfreigaben kann das Löschen der Quelldatei fehlschlagen (z. B. bei geöffneten Handles durch andere Anwendungen). Fehler werden geloggt, der Speichervorgang läuft weiter.
-· Die Akkumulations-Funktion ist derzeit auf die Erkennung von Benutzernamen am Ende des Basisnamens beschränkt – Namen in der Mitte des Dateinamens werden nicht erkannt.
+- Auf Netzwerkfreigaben kann das Löschen der Quelldatei fehlschlagen (z. B. bei geöffneten Handles durch andere Anwendungen). Fehler werden geloggt, der Speichervorgang läuft weiter
+- Die Akkumulations-Funktion ist derzeit auf die Erkennung von Benutzernamen am Ende des Basisnamens beschränkt – Namen in der Mitte des Dateinamens werden nicht erkannt
 
 ### Verbesserungen
 
 - Robustere Erkennung der verwendbaren Stimmen für die ergänzende Sprachausgabe (Mac only)
-- kleinere BugFixes
+- Kleinere Bugfixes
 
-## Version 2.5.1
+</details>
+
+<details>
+<summary><strong>Version 2.5.1</strong></summary>
 
 ### Neu
 
-- Neue Optionen in Einstellungen - Dateiname
+- Neue Optionen in „Einstellungen → Dateiname"
 
 ### Verbesserungen
 
-- Verbesserte Handhabung von Namen bei der Dateinamensbildung, wenn mehrere Personen das selbe Dokument bearbeiten.
-- BugFix beim Speichern von Text unter Windows 
+- Verbesserte Handhabung von Namen bei der Dateinamensbildung, wenn mehrere Personen dasselbe Dokument bearbeiten
+- Bugfix beim Speichern von Text unter Windows
 
----
+</details>
 
-## Version 2.4.5
+<details>
+<summary><strong>Version 2.4.5</strong></summary>
 
 ### Verbesserungen
 
 - Lazy Import
-- Spracherkennung und Auswahl umstrukturiert
-- BugFix OCR Test Timeout in langsamere Systemumgebungen
+- Spracherkennung und -auswahl umstrukturiert
+- Bugfix OCR-Test-Timeout in langsameren Systemumgebungen
 
----
+</details>
 
-## Version 2.4.4
+<details>
+<summary><strong>Version 2.4.4</strong></summary>
 
 ### Neu
 
-- Suffixe mit optionalem Benutzernamem
+- Suffixe mit optionalem Benutzernamen
 
 ### Verbesserungen
 
-- BugFix
-- weitere Zeitmessungen zur Verkürzung der Startzeit
+- Bugfix
+- Weitere Zeitmessungen zur Verkürzung der Startzeit
 
----
+</details>
 
-## Version 2.4.3
+<details>
+<summary><strong>Version 2.4.3</strong></summary>
 
 ### Neu
 
@@ -491,11 +538,12 @@ Der vollständige Quellcode ist im Repository verfügbar.
 
 ### Verbesserungen
 
-- Drucken unter Windows nutzt jetzt eine dafür geeignete Anwendung (Adobe Acrobat, Edge, Firefox, Foxit ...)
+- Drucken unter Windows nutzt jetzt eine dafür geeignete Anwendung (Adobe Acrobat, Edge, Firefox, Foxit …)
 
----
+</details>
 
-## Version 2.4.2
+<details>
+<summary><strong>Version 2.4.2</strong></summary>
 
 ### Startzeit deutlich reduziert
 
@@ -510,9 +558,10 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 - Im Bundle-Modus entfällt die aufwändige Systemsuche vollständig
 - Zeitmessungen werden im Log als **TIMING** protokolliert
 
----
+</details>
 
-## Version 2.4.1
+<details>
+<summary><strong>Version 2.4.1</strong></summary>
 
 ### Neu
 
@@ -524,18 +573,20 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 - Optionales Beibehalten wurde entfernt, um überlange Dateinamen zu verhindern
 - Standard-OCR-Sprache entspricht automatisch der Sprache der Benutzeroberfläche
 
----
+</details>
 
-## Version 2.3.1
+<details>
+<summary><strong>Version 2.3.1</strong></summary>
 
 ### Fehlerbehebungen
 
 - Verbesserter PDF-Start per Doppelklick
 - Optimiertes Logging
 
----
+</details>
 
-## Version 2.2.0
+<details>
+<summary><strong>Version 2.2.0</strong></summary>
 
 ### Neu
 
@@ -549,76 +600,82 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 ### Fehlerbehebungen
 
 - Diverse Bugfixes
+
+</details>
+
 </details>
 
 ---
 
+<a id="platforms"></a>
 <details>
 <summary>🖥️ Unterstützte Plattformen / Supported platforms / Các nền tảng được hỗ trợ</summary>
-# Unterstützte Plattformen
 
-| Plattform | Unterstützung |
-|-----------|---------------|
-| macOS (Intel) | ✅ |
-| macOS (Apple Silicon) | ✅ |
+| Plattform / Platform / Nền tảng | Unterstützung / Support / Hỗ trợ |
+|----------------------------------|----------------------------------|
+| macOS (Intel, x86_64) | ✅ |
+| macOS (Apple Silicon, arm64) | ✅ |
 | Windows (64-Bit) | ✅ |
-</details>
-
----
-
-<details>
-<summary>📸 Screenshots / Ảnh chụp màn hình </summary>
-
-### PDF Bearbeiten / Einfügen (Dark Mode / Light Mode)
-
-![](docs/screenshots/ScreenShot11.png)
-
-![](docs/screenshots/ScreenShot12.png)
-
-### Über PDFDarkView
-
-![](docs/screenshots/ScreenShot1.png)
-
-### OCR Einstellungen
-
-![](docs/screenshots/ScreenShot9.png)
-
-### OCR Textfenster
-
-![](docs/screenshots/ScreenShot3.png)
-
-### Passwortverwaltung
-
-![](docs/screenshots/ScreenShot8.png)
+| Windows on ARM | ❌ (nicht unterstützt / not supported) |
 
 </details>
 
 ---
 
-
+<a id="screenshots"></a>
 <details>
-<summary>🌐 verfügbare GUI Sprachen / available GUI languages / GUI ngôn ngữ</summary>
+<summary>📸 Screenshots / Ảnh chụp màn hình</summary>
+
+### PDF bearbeiten / Insert (Dark Mode / Light Mode)
+
+![PDF Edit Dark Mode](docs/screenshots/ScreenShot11.png)
+
+![PDF Edit Light Mode](docs/screenshots/ScreenShot12.png)
+
+### Über PDFDarkView / About PDFDarkView
+
+![About Dialog](docs/screenshots/ScreenShot1.png)
+
+### OCR-Einstellungen / OCR Settings
+
+![OCR Settings](docs/screenshots/ScreenShot9.png)
+
+### OCR-Textfenster / OCR Text Window
+
+![OCR Text Window](docs/screenshots/ScreenShot3.png)
+
+### Passwortverwaltung / Password Manager
+
+![Password Manager](docs/screenshots/ScreenShot8.png)
+
+</details>
+
+---
+
+<a id="gui-languages"></a>
+<details>
+<summary>🌐 Verfügbare GUI-Sprachen / Available GUI languages / Ngôn ngữ giao diện</summary>
 
 **🇩🇪 Deutsch:**
 Folgende Wörterbuchdateien stehen zur Verfügung und können in diesem Repository heruntergeladen werden.
-Kopieren Sie die gewünschte `translations_Suffix.py` Datei in den `translations` Ordner von PDFDarkView. Starten Sie PDFDarkView erneut und wählen Sie in den Einstellungen die gewünschte Sprache aus.
+Kopieren Sie die gewünschte `translations_Suffix.py`-Datei in den `translations`-Ordner von PDFDarkView. Starten Sie PDFDarkView erneut und wählen Sie in den Einstellungen die gewünschte Sprache aus.
 
->Hinweis: Die Übersetzungen wurden mithilfe einer KI erstellt. Daher können sprachliche Ungenauigkeiten oder missverständliche Formulierungen vorkommen.
+> **Hinweis:** Die Übersetzungen wurden mithilfe einer KI erstellt. Daher können sprachliche Ungenauigkeiten oder missverständliche Formulierungen vorkommen.
 
 **🇬🇧 English:**
 The following dictionary files are available and can be downloaded from this repository.
 Copy the desired `translations_Suffix.py` file into the `translations` folder of PDFDarkView. Restart PDFDarkView and select the desired language in the settings.
 
->Note: The translations were created with the help of AI. As a result, they may contain linguistic inaccuracies or unclear wording.
+> **Note:** The translations were created with the help of AI. As a result, they may contain linguistic inaccuracies or unclear wording.
 
 **🇻🇳 Tiếng Việt:**
 Các tệp từ điển sau đây có sẵn và có thể được tải xuống từ kho lưu trữ này.
 Sao chép tệp `translations_Suffix.py` mong muốn vào thư mục `translations` của PDFDarkView. Khởi động lại PDFDarkView và chọn ngôn ngữ mong muốn trong cài đặt.
 
->Lưu ý: Các bản dịch được tạo với sự hỗ trợ của AI. Vì vậy, có thể xuất hiện những điểm chưa chính xác về ngôn ngữ hoặc cách diễn đạt chưa rõ ràng.
+> **Lưu ý:** Các bản dịch được tạo với sự hỗ trợ của AI. Vì vậy, có thể xuất hiện những điểm chưa chính xác về ngôn ngữ hoặc cách diễn đạt chưa rõ ràng.
 
-| Suffix | Flagge + Name  Flag + Name Cờ + Tên | deutscher Name / German name / tên tiếng Đức | Land oder Region / Country or region / quốc gia hoặc khu vực | geschätzte Zahl der Sprecher / estimated number of speakers / số người nói ước tính |
-|--------|------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| Suffix | Flagge + Name / Flag + Name / Cờ + Tên | Deutscher Name / German name / Tên tiếng Đức | Land oder Region / Country or region / Quốc gia hoặc khu vực | Geschätzte Zahl der Sprecher / Estimated number of speakers / Số người nói ước tính |
+|--------|------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | af | 🇿🇦 Afrikaans | Afrikaans | Südafrika | ca. 7.400.000 |
 | ar | 🇸🇦 العربية | Arabisch | Saudi-Arabien | ca. 335.000.000 |
 | ban | 🇮🇩 Basa Bali | Balinesisch | Indonesien | ca. 3.300.000 |
@@ -687,30 +744,35 @@ Sao chép tệp `translations_Suffix.py` mong muốn vào thư mục `translatio
 
 ---
 
+<a id="keywords"></a>
 <details>
 <summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
 
-🇩🇪 Deutsch
+### 🇩🇪 Deutsch
+
 PDF Viewer, PDF Betrachter, PDF Reader, PDF Editor, PDF bearbeiten, PDF bearbeiten kostenlos, Open Source PDF, kostenlose PDF-Software, OCR, Texterkennung, Dokumentenerkennung, gescannte Dokumente erkennen, PDF durchsuchbar machen, PDF zusammenführen, PDF optimieren, PDF komprimieren, PDF in PDF/A umwandeln, PDF zuschneiden, PDF drehen, Seiten extrahieren, Seiten löschen, Seiten verschieben, Ankreuzen, Bilder einfügen, Formen einfügen, Text einfügen, Unterschrift einfügen, Wasserzeichen einfügen, PDF schwärzen, Dokumente anonymisieren, PDF Signatur, PDF unterschreiben, Metadaten bearbeiten, PDF vorlesen, Text-to-Speech, Barrierefreiheit, Sehbehinderung, Screenreader, Sprachausgabe, Dark Mode, Light Mode, Dunkelmodus, PDF-Software Windows, PDF-Software macOS, Tesseract OCR, GUI-Übersetzung, mehrsprachige Benutzeroberfläche.
 
-🇬🇧 English
-PDF Viewer, PDF Viewer, PDF Reader, PDF Editor, Edit PDF, Free PDF Editor, Open Source PDF, Free PDF Software, OCR, Text Recognition, Document Recognition, Recognize Scanned Documents, Make PDF Searchable, Merge PDFs, Optimize PDFs, Compress PDFs, Convert PDF to PDF/A, Crop PDF, Rotate PDF, Extract Pages, Delete Pages, Move Pages, Add Checkmarks, Insert Images, Insert Shapes, Insert Text, Insert Signature, Insert Watermark, Redact PDF, Anonymize Documents, PDF Signature, Sign PDF, Edit Metadata, Read PDF Aloud, Text-to-Speech, Accessibility, Visual Impairment, Screen Reader, Speech Output, Dark Mode, Light Mode, Dark Mode, PDF Software for Windows, PDF Software for macOS, Tesseract OCR, GUI Translation, Multilingual User Interface.
+### 🇬🇧 English
 
-🇻🇳 Tiếng Việt
-Trình xem PDF, Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Chỉnh sửa PDF, Chỉnh sửa PDF miễn phí, PDF mã nguồn mở, Phần mềm PDF miễn phí, OCR, Nhận dạng văn bản, Nhận dạng tài liệu, Nhận dạng tài liệu được quét, Làm cho PDF có thể tìm kiếm, Gộp PDF, Tối ưu PDF, Nén PDF, Chuyển PDF sang PDF/A, Cắt PDF, Xoay PDF, Trích xuất trang, Xóa trang, Di chuyển trang, Thêm dấu kiểm, Chèn hình ảnh, Chèn hình dạng, Chèn văn bản, Chèn chữ ký, Chèn hình mờ, Che thông tin PDF, Ẩn danh tài liệu, Chữ ký PDF, Ký PDF, Chỉnh sửa siêu dữ liệu, Đọc PDF thành tiếng, Chuyển văn bản thành giọng nói, Hỗ trợ tiếp cận, Khiếm thị, Trình đọc màn hình, Đầu ra giọng nói, Chế độ tối, Chế độ sáng, Chế độ tối, Phần mềm PDF cho Windows, Phần mềm PDF cho macOS, Tesseract OCR, Dịch giao diện đồ họa, Giao diện người dùng đa ngôn ngữ.
+PDF Viewer, PDF Reader, PDF Editor, Edit PDF, Free PDF Editor, Open Source PDF, Free PDF Software, OCR, Text Recognition, Document Recognition, Recognize Scanned Documents, Make PDF Searchable, Merge PDFs, Optimize PDFs, Compress PDFs, Convert PDF to PDF/A, Crop PDF, Rotate PDF, Extract Pages, Delete Pages, Move Pages, Add Checkmarks, Insert Images, Insert Shapes, Insert Text, Insert Signature, Insert Watermark, Redact PDF, Anonymize Documents, PDF Signature, Sign PDF, Edit Metadata, Read PDF Aloud, Text-to-Speech, Accessibility, Visual Impairment, Screen Reader, Speech Output, Dark Mode, Light Mode, PDF Software for Windows, PDF Software for macOS, Tesseract OCR, GUI Translation, Multilingual User Interface.
+
+### 🇻🇳 Tiếng Việt
+
+Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Chỉnh sửa PDF, Chỉnh sửa PDF miễn phí, PDF mã nguồn mở, Phần mềm PDF miễn phí, OCR, Nhận dạng văn bản, Nhận dạng tài liệu, Nhận dạng tài liệu được quét, Làm cho PDF có thể tìm kiếm, Gộp PDF, Tối ưu PDF, Nén PDF, Chuyển PDF sang PDF/A, Cắt PDF, Xoay PDF, Trích xuất trang, Xóa trang, Di chuyển trang, Thêm dấu kiểm, Chèn hình ảnh, Chèn hình dạng, Chèn văn bản, Chèn chữ ký, Chèn hình mờ, Che thông tin PDF, Ẩn danh tài liệu, Chữ ký PDF, Ký PDF, Chỉnh sửa siêu dữ liệu, Đọc PDF thành tiếng, Chuyển văn bản thành giọng nói, Hỗ trợ tiếp cận, Khiếm thị, Trình đọc màn hình, Đầu ra giọng nói, Chế độ tối, Chế độ sáng, Phần mềm PDF cho Windows, Phần mềm PDF cho macOS, Tesseract OCR, Dịch giao diện đồ họa, Giao diện người dùng đa ngôn ngữ.
+
 </details>
 
 ---
 
+<a id="licenses"></a>
 <details>
 <summary>🛡️ Lizenzen / Licenses / Giấy phép</summary>
 
 ### 🇩🇪 Deutsch
 
-Dieses Projekt steht unter der
-**GNU Affero General Public License v3.0 (AGPL-3.0)**.
+Dieses Projekt steht unter der **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-### Kurz zusammengefasst
+#### Kurz zusammengefasst
 
 | | |
 |---|---|
@@ -724,36 +786,34 @@ Dieses Projekt steht unter der
 **Vollständiger Lizenztext:** [`LICENSE`](LICENSE)
 
 **Korrespondierender Quellcode:** dieses Repository
-(`https://github.com/BinhDiez/PDFDarkView`).
+(`https://github.com/BinhDiez/PDFDarkView`)
 
 **Kontakt für Rückfragen:** über die GitHub-Issues des Projekts.
 
+#### Was die AGPL-3.0 konkret bedeutet
 
-### Was die AGPL-3.0 konkret bedeutet
+Die AGPL-3.0 ist eine **freie Copyleft-Lizenz**. Sie erlaubt jedem die Nutzung – auch kommerziell – und verlangt keine Lizenzgebühren. Der entscheidende Unterschied zu permissiven Lizenzen wie MIT ist: **Wer das Programm weitergibt (oder als Netzwerkdienst betreibt), muss den vollständigen Quellcode unter denselben Bedingungen offenlegen.**
 
-Die AGPL-3.0 ist eine **freie Copyleft-Lizenz**. Sie erlaubt jedem die
-Nutzung – auch kommerziell – und verlangt keine Lizenzgebühren. Der
-entscheidende Unterschied zu permissiven Lizenzen wie MIT ist: **Wer das
-Programm weitergibt (oder als Netzwerkdienst betreibt), muss den
-vollständigen Quellcode unter denselben Bedingungen offenlegen.**
+Das schützt die Freiheit des Projekts dauerhaft: Was einmal AGPL ist, bleibt für alle Nutzer offen.
 
-Das schützt die Freiheit des Projekts dauerhaft: Was einmal AGPL ist,
-bleibt für alle Nutzer offen.
+#### Warum AGPL-3.0?
 
-### Drittanbieter-Komponenten
+- **Konsistenz**: PyMuPDF (AGPL-3.0) ist integraler Bestandteil der PDF-Verarbeitung. Die AGPL-3.0-Pflichten gelten damit ohnehin für das Gesamtwerk.
+- **Keine Lizenzgebühren**: Weder für dich als Entwickler noch für Nutzer. Die kommerzielle PyMuPDF-Lizenz wäre eine laufende Kostenbelastung.
+- **Dauerhafte Freiheit**: Was einmal AGPL ist, bleibt für alle offen. Niemand kann das Projekt vereinnahmen.
+- **Volle Nutzungsfreiheit**: Für die Nutzung ändert sich nichts – auch kommerzielle Nutzung bleibt erlaubt.
 
-Dieses Projekt bündelt weitere Open-Source-Komponenten (u. a. PySide6,
-PyMuPDF, pypdfium2, qtawesome). Die jeweiligen Lizenzen und
-Copyright-Hinweise sind in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md)
-dokumentiert und gelten zusätzlich zur AGPL-3.0.
+#### Drittanbieter-Komponenten
+
+Dieses Projekt bündelt weitere Open-Source-Komponenten (u. a. PySide6, PyMuPDF, pypdfium2, qtawesome). Die jeweiligen Lizenzen und Copyright-Hinweise sind in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) dokumentiert und gelten zusätzlich zur AGPL-3.0.
+
 ---
 
 ### 🇬🇧 English
 
-This project is licensed under the **GNU Affero General Public License
-v3.0 (AGPL-3.0)** starting from version 3.2.0.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** starting from version 3.2.0.
 
-### At a Glance
+#### At a Glance
 
 | | |
 |---|---|
@@ -767,45 +827,38 @@ v3.0 (AGPL-3.0)** starting from version 3.2.0.
 **Full license text:** [`LICENSE`](LICENSE)
 
 **Corresponding source code:** this repository
-(`https://github.com/BinhDiez/PDFDarkView`).
+(`https://github.com/BinhDiez/PDFDarkView`)
 
 **Contact for questions:** via the project's GitHub Issues.
 
-### Note on Earlier Versions
+#### Note on Earlier Versions
 
-Versions prior to 3.2.0 were released under a different license.
-Those versions remain under their respective license; the switch to
-AGPL-3.0 applies to all versions from 3.2.0 onwards.
+Versions prior to 3.2.0 were released under a different license. Those versions remain under their respective license; the switch to AGPL-3.0 applies to all versions from 3.2.0 onwards.
 
-### What AGPL-3.0 Means in Practice
+#### What AGPL-3.0 Means in Practice
 
-AGPL-3.0 is a **free copyleft license**. It allows everyone to use the
-software – including commercially – and does not require any license
-fees. The key difference from permissive licenses such as MIT is:
-**anyone who distributes the program (or runs it as a network service)
-must disclose the complete source code under the same terms.**
+AGPL-3.0 is a **free copyleft license**. It allows everyone to use the software – including commercially – and does not require any license fees. The key difference from permissive licenses such as MIT is: **anyone who distributes the program (or runs it as a network service) must disclose the complete source code under the same terms.**
 
-This protects the project's freedom permanently: once AGPL, always open
-for all users.
+This protects the project's freedom permanently: once AGPL, always open for all users.
 
-### Third-Party Components
+#### Why AGPL-3.0?
 
-This project bundles additional open-source components (including
-PySide6, PyMuPDF, pypdfium2, qtawesome). Their respective licenses and
-copyright notices are documented in
-[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and apply in
-addition to the AGPL-3.0.
+- **Consistency**: PyMuPDF (AGPL-3.0) is integral to PDF processing. The AGPL-3.0 obligations therefore already apply to the entire work.
+- **No license fees**: Neither for you as a developer nor for users. The commercial PyMuPDF license would be an ongoing cost.
+- **Permanent freedom**: Once AGPL, always open. No one can take over the project.
+- **Full freedom of use**: For users, nothing changes – commercial use remains permitted.
+
+#### Third-Party Components
+
+This project bundles additional open-source components (including PySide6, PyMuPDF, pypdfium2, qtawesome). Their respective licenses and copyright notices are documented in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) and apply in addition to the AGPL-3.0.
 
 ---
 
 ### 🇻🇳 Tiếng Việt
 
-## 📄 Giấy phép
+Dự án này được cấp phép theo **GNU Affero General Public License v3.0 (AGPL-3.0)** kể từ phiên bản 3.2.0.
 
-Dự án này được cấp phép theo **GNU Affero General Public License v3.0
-(AGPL-3.0)** kể từ phiên bản 3.2.0.
-
-### Tóm tắt
+#### Tóm tắt
 
 | | |
 |---|---|
@@ -819,211 +872,284 @@ Dự án này được cấp phép theo **GNU Affero General Public License v3.0
 **Toàn văn giấy phép:** [`LICENSE`](LICENSE)
 
 **Mã nguồn tương ứng:** kho lưu trữ này
-(`https://github.com/BinhDiez/PDFDarkView`).
+(`https://github.com/BinhDiez/PDFDarkView`)
 
 **Liên hệ:** qua GitHub Issues của dự án.
 
-### Lưu ý về các phiên bản trước
+#### Lưu ý về các phiên bản trước
 
-Các phiên bản trước 3.2.0 được phát hành theo giấy phép khác.
-Các phiên bản đó vẫn giữ nguyên giấy phép của chúng; việc chuyển sang
-AGPL-3.0 áp dụng cho tất cả các phiên bản từ 3.2.0 trở đi.
+Các phiên bản trước 3.2.0 được phát hành theo giấy phép khác. Các phiên bản đó vẫn giữ nguyên giấy phép của chúng; việc chuyển sang AGPL-3.0 áp dụng cho tất cả các phiên bản từ 3.2.0 trở đi.
 
-### AGPL-3.0 có nghĩa gì trong thực tế
+#### AGPL-3.0 có nghĩa gì trong thực tế
 
-AGPL-3.0 là một **giấy phép copyleft tự do**. Nó cho phép mọi người sử
-dụng phần mềm – kể cả thương mại – và không yêu cầu bất kỳ phí giấy
-phép nào. Điểm khác biệt chính so với các giấy phép dễ dãi như MIT là:
-**bất kỳ ai phân phối chương trình (hoặc chạy nó như một dịch vụ mạng)
-đều phải công bố toàn bộ mã nguồn theo cùng các điều khoản.**
+AGPL-3.0 là một **giấy phép copyleft tự do**. Nó cho phép mọi người sử dụng phần mềm – kể cả thương mại – và không yêu cầu bất kỳ phí giấy phép nào. Điểm khác biệt chính so với các giấy phép dễ dãi như MIT là: **bất kỳ ai phân phối chương trình (hoặc chạy nó như một dịch vụ mạng) đều phải công bố toàn bộ mã nguồn theo cùng các điều khoản.**
 
-Điều này bảo vệ sự tự do của dự án một cách lâu dài: đã là AGPL thì
-mãi mãi mở cho mọi người dùng.
+Điều này bảo vệ sự tự do của dự án một cách lâu dài: đã là AGPL thì mãi mãi mở cho mọi người dùng.
 
-### Thành phần bên thứ ba
+#### Tại sao chọn AGPL-3.0?
 
-Dự án này đóng gói thêm các thành phần mã nguồn mở (bao gồm PySide6,
-PyMuPDF, pypdfium2, qtawesome). Giấy phép và thông báo bản quyền tương
-ứng được ghi lại trong
-[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) và áp dụng bổ sung
-cho AGPL-3.0.
+- **Nhất quán**: PyMuPDF (AGPL-3.0) là thành phần cốt lõi của quá trình xử lý PDF. Do đó, các nghĩa vụ của AGPL-3.0 vốn đã áp dụng cho toàn bộ tác phẩm.
+- **Không phí giấy phép**: Không cho bạn với tư cách nhà phát triển cũng không cho người dùng. Giấy phép thương mại của PyMuPDF sẽ là một khoản chi phí thường xuyên.
+- **Tự do lâu dài**: Đã là AGPL thì mãi mãi mở. Không ai có thể chiếm đoạt dự án.
+- **Tự do sử dụng đầy đủ**: Đối với người dùng, không có gì thay đổi – sử dụng thương mại vẫn được phép.
+
+#### Thành phần bên thứ ba
+
+Dự án này đóng gói thêm các thành phần mã nguồn mở (bao gồm PySide6, PyMuPDF, pypdfium2, qtawesome). Giấy phép và thông báo bản quyền tương ứng được ghi lại trong [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) và áp dụng bổ sung cho AGPL-3.0.
 
 </details>
 
 ---
 
-
+<a id="credits"></a>
 <details>
-<summary>🙏 Danksagungen</summary>
+<summary>🙏 Danksagungen / Credits / Lời cảm ơn</summary>
 
+### 🇩🇪 Deutsch
 
+PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
 
-PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
-und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
-
-📄 PDF-Engine & -Verarbeitung
-- Artifex Software und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz
-  (AGPL-3.0 / kommerzielle Lizenz)
-- pypdfium2-Team – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an
-  PDFium (Chromium-Projekt)
+**📄 PDF-Engine & -Verarbeitung**
+- Artifex Software und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz (AGPL-3.0 / kommerzielle Lizenz)
+- pypdfium2-Team – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an PDFium (Chromium-Projekt)
 - PyPDF2-Mitwirkende – PyPDF2 (BSD-3-Clause)
 
-🖥️ GUI & Icons
+**🖥️ GUI & Icons**
 - The Qt Company und Qt Contributors – PySide6 / Qt (LGPL-3.0)
 - Spyder Project Contributors – qtawesome (MIT)
-  Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1),
-  Material Design Icons (Apache-2.0), Phosphor (MIT)
+  Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1), Material Design Icons (Apache-2.0), Phosphor (MIT)
 
-🖼️ Bild- & Dokumentverarbeitung
+**🖼️ Bild- & Dokumentverarbeitung**
 - Pillow-Mitwirkende – Pillow / PIL (HPND)
 - NumPy-Mitwirkende – NumPy (BSD-3-Clause, sofern gebündelt)
 
-🔍 OCR & Sprachausgabe
+**🔍 OCR & Sprachausgabe**
 - OCRmyPDF-Mitwirkende – OCRmyPDF (MPL-2.0, sofern gebündelt)
 - Tesseract-OCR-Team – Tesseract (Apache-2.0, externes Binary)
 - pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
 
-PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
-und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
+**🌍 Übersetzungen und Fehlerkorrekturen**
+- **DeepSeek (KI)** – Vollständige Übersetzung der GUI-Wörterbücher in mehr als 60 Sprachen.
+- **DeepSeek (KI)** – Hilfe bei der Korrektur meiner Fehler und viele nützliche Hinweise.
 
-📄 PDF-Engine & -Verarbeitung
-- Artifex Software und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz
-  (AGPL-3.0 / kommerzielle Lizenz)
-- pypdfium2-Team – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an
-  PDFium (Chromium-Projekt)
-- PyPDF2-Mitwirkende – PyPDF2 (BSD-3-Clause)
+**👥 Community**
+- Allen, die Issues gemeldet, Pull Requests beigesteuert, Übersetzungen geliefert oder das Projekt durch Feedback und Tests verbessert haben.
 
-🖥️ GUI & Icons
-- The Qt Company und Qt Contributors – PySide6 / Qt (LGPL-3.0)
+> Sollte jemand versehentlich nicht genannt sein: bitte melden – die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im Repository unter `licenses/` sowie im Bundle unter „Impressum → Third Party Licenses" einsehbar.
+
+### 🇬🇧 English
+
+PDF Dark View would not be possible without the work of many open-source developers and their communities. Warm thanks go to:
+
+**📄 PDF Engine & Processing**
+- Artifex Software and all PyMuPDF contributors – PyMuPDF / fitz (AGPL-3.0 / commercial license)
+- pypdfium2 team – pypdfium2 (Apache-2.0 / BSD-3-Clause), binding to PDFium (Chromium project)
+- PyPDF2 contributors – PyPDF2 (BSD-3-Clause)
+
+**🖥️ GUI & Icons**
+- The Qt Company and Qt Contributors – PySide6 / Qt (LGPL-3.0)
 - Spyder Project Contributors – qtawesome (MIT)
-  Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1),
-  Material Design Icons (Apache-2.0), Phosphor (MIT)
+  Plus the icon font projects: Font Awesome (SIL OFL 1.1), Material Design Icons (Apache-2.0), Phosphor (MIT)
 
-🖼️ Bild- & Dokumentverarbeitung
-- Pillow-Mitwirkende – Pillow / PIL (HPND)
-- NumPy-Mitwirkende – NumPy (BSD-3-Clause, sofern gebündelt)
+**🖼️ Image & Document Processing**
+- Pillow contributors – Pillow / PIL (HPND)
+- NumPy contributors – NumPy (BSD-3-Clause, if bundled)
 
-🔍 OCR & Sprachausgabe
-- OCRmyPDF-Mitwirkende – OCRmyPDF (MPL-2.0, sofern gebündelt)
-- Tesseract-OCR-Team – Tesseract (Apache-2.0, externes Binary)
-- pyttsx3-Mitwirkende – pyttsx3 (MPL-2.0)
+**🔍 OCR & Speech Output**
+- OCRmyPDF contributors – OCRmyPDF (MPL-2.0, if bundled)
+- Tesseract OCR team – Tesseract (Apache-2.0, external binary)
+- pyttsx3 contributors – pyttsx3 (MPL-2.0)
 
-🌍 Übersetzungen und Fehlerkorrekturen
-- DeepSeek (KI) – Vollständige Übersetzung der GUI-Wörterbücher in mehr als
-  60 Sprachen.
-- DeepSeek (KI) – Hilfe bei der Korrektur meiner Fehler und viele nützliche Hinweise.
+**🌍 Translations and Corrections**
+- **DeepSeek (AI)** – Complete translation of the GUI dictionaries into more than 60 languages.
+- **DeepSeek (AI)** – Help with correcting my mistakes and many useful hints.
 
-Sollte jemand versehentlich nicht genannt sein: bitte melden –
-die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im
-Repository unter LICENSES/ sowie im Bundle unter „Impressum →
-Third Party Licenses" einsehbar.
+**👥 Community**
+- Everyone who reported issues, contributed pull requests, provided translations, or improved the project through feedback and tests.
 
-© 2026 Toralf Schulz (BinhDiez)
+> If anyone is missing by mistake: please let us know – the list will gladly be extended. The complete license texts are available in the repository under `licenses/` and in the bundle under "About → Third Party Licenses".
+
+### 🇻🇳 Tiếng Việt
+
+PDF Dark View sẽ không thể thành hiện thực nếu không có công sức của nhiều nhà phát triển mã nguồn mở và cộng đồng của họ. Xin chân thành cảm ơn:
+
+**📄 Bộ máy & Xử lý PDF**
+- Artifex Software và tất cả những người đóng góp cho PyMuPDF – PyMuPDF / fitz (AGPL-3.0 / giấy phép thương mại)
+- Nhóm pypdfium2 – pypdfium2 (Apache-2.0 / BSD-3-Clause), liên kết với PDFium (dự án Chromium)
+- Những người đóng góp cho PyPDF2 – PyPDF2 (BSD-3-Clause)
+
+**🖥️ Giao diện & Biểu tượng**
+- The Qt Company và những người đóng góp cho Qt – PySide6 / Qt (LGPL-3.0)
+- Nhóm Spyder Project – qtawesome (MIT)
+  Cùng với các dự án font biểu tượng: Font Awesome (SIL OFL 1.1), Material Design Icons (Apache-2.0), Phosphor (MIT)
+
+**🖼️ Xử lý Hình ảnh & Tài liệu**
+- Những người đóng góp cho Pillow – Pillow / PIL (HPND)
+- Những người đóng góp cho NumPy – NumPy (BSD-3-Clause, nếu được đóng gói)
+
+**🔍 OCR & Đầu ra giọng nói**
+- Những người đóng góp cho OCRmyPDF – OCRmyPDF (MPL-2.0, nếu được đóng gói)
+- Nhóm Tesseract OCR – Tesseract (Apache-2.0, binary bên ngoài)
+- Những người đóng góp cho pyttsx3 – pyttsx3 (MPL-2.0)
+
+**🌍 Bản dịch và Sửa lỗi**
+- **DeepSeek (AI)** – Dịch hoàn chỉnh các từ điển giao diện sang hơn 60 ngôn ngữ.
+- **DeepSeek (AI)** – Hỗ trợ sửa lỗi của tôi và nhiều gợi ý hữu ích.
+
+**👥 Cộng đồng**
+- Tất cả những ai đã báo lỗi, đóng góp pull request, cung cấp bản dịch hoặc cải thiện dự án thông qua phản hồi và kiểm thử.
+
+> Nếu có ai đó vô tình bị bỏ sót: xin hãy cho biết – danh sách sẽ được bổ sung. Toàn văn giấy phép có trong kho lưu trữ tại `licenses/` và trong gói tại "Giới thiệu → Third Party Licenses".
 
 </details>
 
 ---
 
+<a id="gatekeeper"></a>
 <details>
 <summary>🔒 macOS-Sicherheitshinweis / Gatekeeper Info / Thông báo bảo mật macOS</summary>
 
 ### 🇩🇪 Deutsch
-PDFDarkView ist derzeit nicht mit einem Apple-Developer-Zertifikat signiert.
 
-Beim ersten Start kann macOS Gatekeeper die Ausführung blockieren.
+PDFDarkView ist derzeit **nicht** mit einem Apple-Developer-Zertifikat signiert. Beim ersten Start kann macOS Gatekeeper die Ausführung blockieren.
 
 1. App einmal öffnen.
 2. Warnung schließen.
 3. **Systemeinstellungen → Datenschutz & Sicherheit**
-4. Dort ganz nach unten bis zur Warnung "PDFDarkView wurde blockiert..." scrollen.
-5. **„Dennoch öffnen“** auswählen
-6. Wenn noch einmal gewarnt wird: erneut **„Dennoch öffnen“** auswählen und mit Passwort bestätigen.
+4. Dort ganz nach unten bis zur Warnung „PDFDarkView wurde blockiert …" scrollen.
+5. **„Dennoch öffnen"** auswählen.
+6. Wenn noch einmal gewarnt wird: erneut **„Dennoch öffnen"** auswählen und mit Passwort bestätigen.
 
-### Alternativ das Quarantine Attribut entfernen:
+#### Alternativ das Quarantine-Attribut entfernen:
 
 🍎 macOS Terminal
 
+```bash
 xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
+```
 
 > Den Pfad zur Datei bitte anpassen.
 
----
-
 ### 🇬🇧 English
-PDFDarkView is currently not signed with an Apple Developer certificate.
 
-When starting the app for the first time, macOS Gatekeeper may block the app from running.
+PDFDarkView is currently **not** signed with an Apple Developer certificate. When starting the app for the first time, macOS Gatekeeper may block the app from running.
 
 1. Open the app once.
 2. Close the warning.
 3. **System Settings → Privacy & Security**
-4. Scroll all the way down to the warning "PDFDarkView was blocked..." 
-5. Select **“Open Anyway”**
-6. If you are warned again: select **“Open Anyway”** again and confirm with your password.
+4. Scroll all the way down to the warning "PDFDarkView was blocked …"
+5. Select **"Open Anyway"**.
+6. If you are warned again: select **"Open Anyway"** again and confirm with your password.
 
-### Alternatively, remove the quarantine attribute:
+#### Alternatively, remove the quarantine attribute:
 
 🍎 macOS Terminal
 
+```bash
 xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
+```
 
 > Please adjust the file path accordingly.
 
----
-
 ### 🇻🇳 Tiếng Việt
-PDFDarkView hiện chưa được ký bằng chứng chỉ Apple Developer.
 
-Khi khởi động ứng dụng lần đầu tiên, macOS Gatekeeper có thể chặn không cho ứng dụng chạy.
+PDFDarkView hiện **chưa** được ký bằng chứng chỉ Apple Developer. Khi khởi động ứng dụng lần đầu tiên, macOS Gatekeeper có thể chặn không cho ứng dụng chạy.
 
 1. Mở ứng dụng một lần.
 2. Đóng cảnh báo.
 3. **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**
-4. Cuộn xuống dưới cùng cho đến khi thấy cảnh báo "PDFDarkView đã bị chặn..."
-5. Chọn **“Vẫn mở”**
-6. Nếu xuất hiện cảnh báo một lần nữa: chọn lại **“Vẫn mở”** và xác nhận bằng mật khẩu.
+4. Cuộn xuống dưới cùng cho đến khi thấy cảnh báo "PDFDarkView đã bị chặn…"
+5. Chọn **"Vẫn mở"**.
+6. Nếu xuất hiện cảnh báo một lần nữa: chọn lại **"Vẫn mở"** và xác nhận bằng mật khẩu.
 
-### Hoặc xóa thuộc tính Quarantine:
+#### Hoặc xóa thuộc tính Quarantine:
 
 🍎 Terminal trên macOS
 
+```bash
 xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
+```
 
 > Vui lòng điều chỉnh đường dẫn đến tệp cho phù hợp.
 
 </details>
 
-
 ---
 
+<a id="download"></a>
 <details>
-<summary>🖥️ Download-Info / Thông tin tải xuống </summary>
+<summary>🖥️ Download-Info / Download information / Thông tin tải xuống</summary>
 
-### Download-Versione
+### Download-Versionen / Download versions / Các phiên bản tải xuống
 
-| Suffix | Betriebssystem |
-|--------|-----------------|
+| Suffix | Betriebssystem / Operating system / Hệ điều hành |
+|--------|--------------------------------------------------|
 | `_macOS_arm64` | 🍎 Apple Silicon (M1–M4) |
 | `_macOS_x86_64` | 🍎 Intel Macs |
 | `_windows_x64` | 🪟 Windows 64 Bit |
 
-> Windows on ARM wird derzeit nicht unterstützt / not supported
+> ⚠️ **Windows on ARM** wird derzeit nicht unterstützt / not supported / hiện chưa được hỗ trợ.
 
-> Windows on ARM wird derzeit nicht unterstützt / not supported
+### 7z-Archive entpacken / Extract 7z archives / Giải nén tệp 7z
 
-### Extract 7z-Archive / Giải nén các tệp lưu trữ 7z
-
-| Betriebssystem | Empfohlene App |
-|---------------|----------------|
+| Betriebssystem / Operating system / Hệ điều hành | Empfohlene App / Recommended app / Ứng dụng đề xuất |
+|---------------------------------------------------|-----------------------------------------------------|
 | 🍎 macOS | **Keka** – <https://www.keka.io/> |
 | 🪟 Windows | **7-Zip** – <https://www.7-zip.org/> |
 
 </details>
 
+---
 
+<a id="password"></a>
 <details>
-<summary>🔑 7z Passwort / password / mật khẩu</summary>
+<summary>🔑 7z-Passwort / 7z password / Mật khẩu 7z</summary>
 
 **BinhDiez**
 
 </details>
+
+---
+
+<a id="contributing"></a>
+<details>
+<summary>🤝 Beitragen / Contributing / Đóng góp</summary>
+
+### 🇩🇪 Deutsch
+
+Beiträge sind willkommen! Du kannst:
+
+- **Bugs melden** – über die [GitHub Issues](https://github.com/BinhDiez/PDFDarkView/issues)
+- **Features vorschlagen** – als Issue
+- **Übersetzungen beitragen** – neue Sprachdateien oder Korrekturen (siehe `translations/`)
+- **Pull Requests einreichen** – Code, Dokumentation oder Tests
+
+Bitte prüfe vorher die vorhandenen Issues, um Doppelarbeit zu vermeiden.
+
+### 🇬🇧 English
+
+Contributions are welcome! You can:
+
+- **Report bugs** – via [GitHub Issues](https://github.com/BinhDiez/PDFDarkView/issues)
+- **Suggest features** – as an issue
+- **Contribute translations** – new language files or corrections (see `translations/`)
+- **Submit pull requests** – code, documentation, or tests
+
+Please check existing issues first to avoid duplicate work.
+
+### 🇻🇳 Tiếng Việt
+
+Chúng tôi hoan nghênh mọi đóng góp! Bạn có thể:
+
+- **Báo lỗi** – qua [GitHub Issues](https://github.com/BinhDiez/PDFDarkView/issues)
+- **Đề xuất tính năng** – dưới dạng issue
+- **Đóng góp bản dịch** – tệp ngôn ngữ mới hoặc sửa lỗi (xem `translations/`)
+- **Gửi pull request** – mã nguồn, tài liệu hoặc kiểm thử
+
+Vui lòng kiểm tra các issue hiện có trước để tránh làm trùng lặp.
+
+</details>
+
+---
+
+© 2026 Toralf Schulz (BinhDiez)
