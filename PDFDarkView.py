@@ -1,33 +1,70 @@
 ### ======================================================
 ### PDF DarkView (PDF ansehen und bearbeiten)
 ### Autor: Toralf Schulz
-"""Impressum und Lizenzhinweise:
-Toralf Schulz
-Schusterstraße 3, 65582 Diez, Deutschland
-E-Mail: binhdiez64@gmail.com
-Verantwortlich für den Inhalt: Toralf Schulz (BinhDiez)
-
-⚠️ Haftungsausschluss
-Die Software wurde mit größter Sorgfalt entwickelt. Eine Gewähr für die Richtigkeit, Vollständigkeit und Funktionalität wird nicht übernommen. Die Nutzung erfolgt auf eigene Verantwortung.
-
-📄 MIT-Lizenz (private Nutzung)
-Copyright (c) 2026 Toralf Schulz (BinhDiez)
-Erlaubt: kostenlose Nutzung, private Veränderungen, persönliche Kopien.
-Nicht erlaubt: Verkauf, kommerzielle Nutzung, Entfernung von Urheberrechtshinweisen.
-
-🔧 Drittanbieter-Komponenten
-Diese Software enthält Komponenten unter GPL, AGPL, Apache 2.0, BSD und MIT-Lizenzen.
-Bei Weitergabe müssen die jeweiligen Lizenzbedingungen eingehalten werden.
-
-🌐 Open Source
-Der Quellcode ist verfügbar und kann gemäß den jeweiligen Lizenzbedingungen eingesehen, verändert und weiterverbreitet werden.
-
-© 2026 Toralf Schulz (BinhDiez)
-"""
-
 ### ======================================================
+
+
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# PDF Dark View – PDF viewing, editing and OCR tool
+# Copyright (C) 2026 Toralf Schulz (BinhDiez)
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# Source code: https://github.com/BinhDiez/PDFDarkView
+
+"""
+⚠️ Haftungsausschluss
+Die Software wurde mit größter Sorgfalt entwickelt. Eine Gewähr für
+die Richtigkeit, Vollständigkeit und Funktionalität wird nicht
+übernommen. Die Nutzung erfolgt auf eigene Verantwortung.
+
+📄 AGPL-3.0 (GNU Affero General Public License v3.0)
+Copyright (c) 2026 Toralf Schulz (BinhDiez)
+
+Dieses Programm ist freie Software: Sie können es unter den Bedingungen
+der GNU Affero General Public License weitergeben und/oder verändern,
+wie von der Free Software Foundation veröffentlicht – entweder
+Version 3 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version.
+
+Dieses Programm wird in der Hoffnung verteilt, dass es nützlich ist,
+aber OHNE JEDE GEWÄHRLEISTUNG – sogar ohne die implizite
+Gewährleistung der MARKTGÄNGIGKEIT oder der EIGNUNG FÜR EINEN
+BESTIMMTEN ZWECK. Siehe die GNU Affero General Public License für
+weitere Details.
+
+Vollständiger Lizenztext: LICENSE (im Repository)
+Korrespondierender Quellcode: dieses Repository auf GitHub
+(https://github.com/BinhDiez/PDFDarkView)
+
+🔧 Drittanbieter-Komponenten
+Diese Software enthält Komponenten unter AGPL-3.0, LGPL-3.0,
+Apache-2.0, BSD-3-Clause, MIT, MPL-2.0 und HPND.
+Bei Weitergabe müssen die jeweiligen Lizenzbedingungen eingehalten
+werden. Vollständige Lizenztexte: siehe „Third Party Licenses"
+unten.
+
+🌐 Open Source
+Der Quellcode ist verfügbar und kann gemäß den Bedingungen der
+AGPL-3.0 eingesehen, verändert und weiterverbreitet werden.
+
+© 2026 Toralf Schulz (BinhDiez)
+
+
+"""
+
 """
 # 1. Umgebung aktivieren
 source ~/my_python_projects/bin/activate
@@ -237,9 +274,11 @@ APP_VERSION = "3.2.0"
 
 """ Changelog:
 
-    3.2.0
-        ✨ Neu
-        Drag & Drop von PDF auf das geöffnete Fenster und die Zeichenfläche
+    3.2.0 (Lizenzwechsel)
+
+        - Lizenzwechsel: Das Projekt steht ab dieser Version unter der GNU Affero General Public License v3.0 (AGPL-3.0) statt der bisherigen Lizenz.
+        Grund: PyMuPDF (AGPL-3.0) ist integraler Bestandteil de PDF-Verarbeitung. Die AGPL-3.0-Pflichten gelten für das Gesamtwerk; die Umstellung stellt die rechtliche Konsistenz her.
+        Der vollständige Quellcode ist im Repository verfügbar.
 
     3.1.0
         ✨ Neu
@@ -369,6 +408,7 @@ APP_VERSION = "3.2.0"
           --> Default OCR Sprache = GUI Sprache
     2.3.1 --> Bugfixes PDF mit Doppelklick und Logging
 """
+
 ### ===================================
 ### VERSIONSVERWALTUNG
 ### ===================================
@@ -30054,29 +30094,21 @@ class InfoWindow(QDialog):
         self.setModal(True)
         self.setMinimumSize(900, 650)
 
-        # Dark Mode wird nicht mehr vom Parent übernommen,
-        # sondern für dieses Fenster immer aktiv gesetzt.
-        # self.dark_mode = True   # (optional, wird in apply_styles nicht mehr abgefragt)
-
         self.init_ui()
         self.apply_styles()
 
     def init_ui(self):
-        """Professionelles Info-Fenster mit 6 strukturierten Tabs"""
+        """Professionelles Info-Fenster mit strukturierten Tabs"""
         layout = QVBoxLayout(self)
         layout.setSpacing(15)
 
         # ================= HEADER MIT LOGO & TITEL =================
-        # Header Bereich
         header = QWidget()
-        self.header_widget = (
-            header  # Speichern zum Ein- und Ausblenden bei großer Schrift
-        )
+        self.header_widget = header
         header_layout = QHBoxLayout(header)
         header_layout.setContentsMargins(0, 0, 0, 15)
         header_layout.setSpacing(10)
 
-        # linker Stretch → zieht alles zur Mitte
         header_layout.addStretch(1)
 
         if os.path.exists(Config.IMAGE_PATH):
@@ -30112,7 +30144,6 @@ class InfoWindow(QDialog):
             self.icon_label.setAlignment(Qt.AlignmentFlag.AlignVCenter)
             header_layout.addWidget(self.icon_label)
 
-        # rechter Stretch → hält die Gruppe zentriert
         header_layout.addStretch(1)
 
         layout.addWidget(header)
@@ -30132,13 +30163,13 @@ class InfoWindow(QDialog):
         # shortcuts_tab = self._create_shortcuts_tab()
         # self.tab_widget.addTab(shortcuts_tab, self.lang.tr('info_tab_shortcuts'))
 
-        # ----- Tab 4: LIZENZ (mit Impressum) -----
+        # ----- Tab 4: LIZENZ (hart codiert, bilingual) -----
         license_tab = self._create_license_tab()
-        self.tab_widget.addTab(license_tab, self.lang.tr("info_tab_license"))
+        self.tab_widget.addTab(license_tab, "Lizenz / License")
 
-        # ----- Tab 5: CREDITS (Danksagungen & Bibliotheken) -----
+        # ----- Tab 5: CREDITS (hart codiert, bilingual) -----
         credits_tab = self._create_credits_tab()
-        self.tab_widget.addTab(credits_tab, self.lang.tr("info_tab_credits"))
+        self.tab_widget.addTab(credits_tab, "Danksagungen / Credits")
 
         # # ----- Tab 6: SPRACHEN (optional) -----
         # languages_tab = self._create_languages_tab()
@@ -30160,7 +30191,6 @@ class InfoWindow(QDialog):
         button_layout.addStretch()
         layout.addLayout(button_layout)
 
-        # Fenstergröße anpassen
         self.resize(750, 600)
 
     # Tab 1
@@ -30170,7 +30200,6 @@ class InfoWindow(QDialog):
         layout = QVBoxLayout(widget)
         layout.setSpacing(15)
 
-        # Programmbeschreibung
         info_text = QTextEdit()
         info_text.setReadOnly(True)
         info_text.setHtml(self.lang.tr("info_about_html"))
@@ -30178,7 +30207,6 @@ class InfoWindow(QDialog):
         info_text.setFrameShape(QTextEdit.Shape.NoFrame)
         layout.addWidget(info_text)
 
-        # Version (mit Datum)
         version_label = QLabel(f"{self.lang.tr('info_version')}: {APP_VERSION}")
         version_label.setStyleSheet(
             "font-size: 18px; font-weight: bold; color: #ffaa66; padding: 10px;"
@@ -30186,7 +30214,6 @@ class InfoWindow(QDialog):
         version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(version_label)
 
-        # Copyright
         copyright_label = QLabel(self.lang.tr("info_copyright"))
         copyright_label.setStyleSheet("font-size: 14px; color: #888; padding: 5px;")
         copyright_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -30201,13 +30228,11 @@ class InfoWindow(QDialog):
         widget = QWidget()
         layout = QVBoxLayout(widget)
 
-        # Einleitung
         intro = QLabel(self.lang.tr("info_features_intro"))
         intro.setWordWrap(True)
         intro.setStyleSheet("font-size: 14px; padding: 10px;")
         layout.addWidget(intro)
 
-        # Funktionsliste als HTML
         features_text = QTextEdit()
         features_text.setReadOnly(True)
         features_text.setHtml(self.lang.tr("info_features_html"))
@@ -30225,7 +30250,6 @@ class InfoWindow(QDialog):
         layout = QVBoxLayout(widget)
         layout.setSpacing(10)
 
-        # Einleitung Barrierefreiheit
         accessibility_label = QLabel(self.lang.tr("info_accessibility"))
         accessibility_label.setWordWrap(True)
         accessibility_label.setStyleSheet(
@@ -30234,7 +30258,6 @@ class InfoWindow(QDialog):
         accessibility_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(accessibility_label)
 
-        # Shortcut-Tabelle
         shortcuts_text = QTextEdit()
         shortcuts_text.setReadOnly(True)
         shortcuts_text.setHtml(self.lang.tr("info_shortcuts_html"))
@@ -30242,7 +30265,6 @@ class InfoWindow(QDialog):
         shortcuts_text.setFrameShape(QTextEdit.Shape.NoFrame)
         layout.addWidget(shortcuts_text)
 
-        # Kontextmenü-Hinweis
         context_hint = QLabel(self.lang.tr("info_contextmenu"))
         context_hint.setWordWrap(True)
         context_hint.setStyleSheet(
@@ -30251,7 +30273,6 @@ class InfoWindow(QDialog):
         context_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(context_hint)
 
-        # Barrierefreiheit-Tipp
         hint_text = QLabel(self.lang.tr("info_accessibility_hint"))
         hint_text.setWordWrap(True)
         hint_text.setStyleSheet(
@@ -30262,18 +30283,71 @@ class InfoWindow(QDialog):
 
         return widget
 
-    # Tab 4 hart codiert
+    # ======================================================================
+    # Tab 4: LIZENZ (hart codiert, Deutsch + Englisch, mit Ordner-Button)
+    # ======================================================================
     def _create_license_tab(self):
-        """Tab 4: Lizenz – MIT (Code) + AGPL (Binaries mit PyMuPDF) + Third-Party."""
+        """Tab 4: Lizenz – hart codiert Deutsch + Englisch + Button für licenses-Ordner."""
         widget = QWidget()
         layout = QVBoxLayout(widget)
+        layout.setSpacing(10)
 
-        license_html = """
+        license_text = QTextBrowser()
+        license_text.setOpenLinks(False)
+        license_text.setOpenExternalLinks(False)
+        license_text.setHtml(self._build_license_html())
+        license_text.setStyleSheet(
+            "QTextBrowser {"
+            "  background-color: #2D2D2D;"
+            "  color: #E0E0E0;"
+            "  border: 1px solid #555;"
+            "  border-radius: 4px;"
+            "  padding: 15px;"
+            "}"
+        )
+        layout.addWidget(license_text, 1)  # stretch=1 → nimmt verfügbaren Platz
+
+        # ---- Button-Zeile: Lizenzordner öffnen ----
+        btn_layout = QHBoxLayout()
+        btn_layout.addStretch()
+
+        self.btn_open_licenses = QPushButton(
+            "📂 Lizenzordner öffnen / Open licenses folder"
+        )
+        self.btn_open_licenses.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.btn_open_licenses.setStyleSheet("""
+            QPushButton {
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                padding: 10px 20px;
+                font-size: 13px;
+                font-weight: bold;
+            }
+            QPushButton:hover {
+                background-color: #45a049;
+            }
+            QPushButton:pressed {
+                background-color: #3d8b40;
+            }
+        """)
+        self.btn_open_licenses.clicked.connect(self._open_licenses_folder)
+        btn_layout.addWidget(self.btn_open_licenses)
+
+        btn_layout.addStretch()
+        layout.addLayout(btn_layout)
+
+        return widget
+
+    def _build_license_html(self):
+        """Kombinierte Lizenz-HTML: Deutsch oben, Englisch darunter."""
+        return """
         <body style="background-color: #2D2D2D; color: #E0E0E0; font-family: sans-serif; font-size: 14px; line-height: 1.6;">
 
-        <h2 style="color: #ffaa66; margin-top: 0;">Copyright © 2026 BinhDiez</h2>
+        <h2 style="color: #ffaa66; margin-top: 0;">Copyright © 2026 Toralf Schulz (BinhDiez)</h2>
 
-        <h3 style="color: #ffaa66; margin-top: 20px;">Anbieterkennzeichnung</h3>
+        <h3 style="color: #ffaa66; margin-top: 20px;">🇩🇪 Deutsch – Anbieterkennzeichnung</h3>
         <p style="font-size: 12px; color: #CCCCCC;">
             Dieses Open-Source-Projekt wird ohne kommerzielle Absicht bereitgestellt.
             Eine Impressumspflicht nach § 5 DDG besteht daher nicht.<br><br>
@@ -30285,17 +30359,18 @@ class InfoWindow(QDialog):
         </p>
 
         <p>
-            Der <b>Quellcode</b> dieses Projekts steht unter der <b>MIT-Lizenz</b>.
+            Dieses Projekt steht unter der
+            <b>GNU Affero General Public License v3.0 (AGPL-3.0)</b>.
         </p>
         <p>
-            Die <b>verteilten Binärpakete</b> (.app / .exe) bündeln jedoch
-            <b>PyMuPDF</b>, das unter der <b>GNU AGPL-3.0</b> lizenziert ist.
-            Für die verteilten Binärpakete gilt daher zusätzlich die AGPL-3.0.
-            Der zugehörige Quellcode ist im öffentlichen Repository einsehbar.
+            Der vollständige <b>korrespondierende Quellcode</b> ist im
+            öffentlichen Repository verfügbar:
+            <code>https://github.com/BinhDiez/PDFDarkView</code>
         </p>
         <p>
             <b>PySide6 / Qt</b> wird unter der <b>LGPL-3.0</b> verwendet
-            (dynamische Linkung).
+            (dynamische Linkung). Die Qt-Shared-Libraries werden mit
+            ausgeliefert.
         </p>
 
         <hr style="border: 1px solid #555; margin: 20px 0;">
@@ -30311,36 +30386,36 @@ class InfoWindow(QDialog):
                 <th style="text-align: left; border: 1px solid #555; color: #ffaa66;">Gilt für</th>
             </tr>
             <tr>
-                <td style="border: 1px solid #555;"><b>LICENSE.txt</b></td>
-                <td style="border: 1px solid #555;">MIT-Lizenz (Quellcode dieses Projekts)</td>
-            </tr>
-            <tr style="background-color: #333333;">
                 <td style="border: 1px solid #555;"><b>AGPL-3.0.txt</b></td>
-                <td style="border: 1px solid #555;">GNU Affero General Public License 3.0 (PyMuPDF)</td>
+                <td style="border: 1px solid #555;">Projekt-Lizenz (gesamtes Werk) + PyMuPDF</td>
             </tr>
-            <tr>
+            <tr style="background-color: #333333;">
                 <td style="border: 1px solid #555;"><b>LGPL-3.0.txt</b></td>
-                <td style="border: 1px solid #555;">GNU Lesser General Public License 3.0 (PySide6 / Qt)</td>
+                <td style="border: 1px solid #555;">PySide6 / Qt</td>
             </tr>
-            <tr style="background-color: #333333;">
+            <tr>
                 <td style="border: 1px solid #555;"><b>MPL-2.0.txt</b></td>
-                <td style="border: 1px solid #555;">Mozilla Public License 2.0 (pyttsx3)</td>
-            </tr>
-            <tr>
-                <td style="border: 1px solid #555;"><b>BSD-3-Clause.txt</b></td>
-                <td style="border: 1px solid #555;">BSD 3-Clause (PyPDF2, NumPy)</td>
+                <td style="border: 1px solid #555;">pyttsx3, OCRmyPDF</td>
             </tr>
             <tr style="background-color: #333333;">
-                <td style="border: 1px solid #555;"><b>HPND.txt</b></td>
-                <td style="border: 1px solid #555;">Historical Permission Notice and Disclaimer (Pillow)</td>
+                <td style="border: 1px solid #555;"><b>BSD-3-Clause.txt</b></td>
+                <td style="border: 1px solid #555;">PyPDF2, NumPy, pypdfium2 (alternativ)</td>
             </tr>
             <tr>
+                <td style="border: 1px solid #555;"><b>HPND.txt</b></td>
+                <td style="border: 1px solid #555;">Pillow</td>
+            </tr>
+            <tr style="background-color: #333333;">
                 <td style="border: 1px solid #555;"><b>Apache-2.0.txt</b></td>
-                <td style="border: 1px solid #555;">Apache License 2.0 (Teile von qtawesome, Tesseract)</td>
+                <td style="border: 1px solid #555;">qtawesome (Teile), Tesseract, pypdfium2 (alternativ)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #555;"><b>MIT.txt</b></td>
+                <td style="border: 1px solid #555;">qtawesome</td>
             </tr>
             <tr style="background-color: #333333;">
                 <td style="border: 1px solid #555;"><b>OFL-1.1.txt</b></td>
-                <td style="border: 1px solid #555;">SIL Open Font License 1.1 (Icon-Fonts von qtawesome)</td>
+                <td style="border: 1px solid #555;">Font Awesome (Icon-Font, via qtawesome)</td>
             </tr>
         </table>
 
@@ -30359,14 +30434,117 @@ class InfoWindow(QDialog):
             an den jeweiligen Rechteinhaber.
         </p>
 
+        <!-- ================================================== -->
+        <!-- ENGLISH SECTION                                    -->
+        <!-- ================================================== -->
+
+        <hr style="border: 2px solid #ffaa66; margin: 40px 0 20px 0;">
+
+        <h2 style="color: #ffaa66;">🇬🇧 English – Provider Identification</h2>
+
+        <p style="font-size: 12px; color: #CCCCCC;">
+            This open-source project is provided without commercial intent,
+            so no provider identification under § 5 DDG (German law) is
+            required.<br><br>
+            Responsible for the content:<br>
+            Toralf Schulz<br>
+            Schusterstraße 3<br>
+            65582 Diez<br>
+            E-Mail: PDFDarkView@mail.de
+        </p>
+
+        <p>
+            This project is licensed under the
+            <b>GNU Affero General Public License v3.0 (AGPL-3.0)</b>.
+        </p>
+        <p>
+            The complete <b>corresponding source code</b> is available in the
+            public repository:
+            <code>https://github.com/BinhDiez/PDFDarkView</code>
+        </p>
+        <p>
+            <b>PySide6 / Qt</b> is used under the <b>LGPL-3.0</b>
+            (dynamic linking). The Qt shared libraries are shipped alongside
+            the executable.
+        </p>
+
+        <hr style="border: 1px solid #555; margin: 20px 0;">
+
+        <h3 style="color: #ffaa66;">Included License Texts in the Bundle</h3>
+
+        <p>The complete license texts are located in the application
+        directory under <b><code>licenses/</code></b>:</p>
+
+        <table style="border-collapse: collapse; width: 100%; margin-top: 10px;" cellpadding="6">
+            <tr style="background-color: #3D3D3D;">
+                <th style="text-align: left; border: 1px solid #555; color: #ffaa66;">File</th>
+                <th style="text-align: left; border: 1px solid #555; color: #ffaa66;">Applies to</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #555;"><b>AGPL-3.0.txt</b></td>
+                <td style="border: 1px solid #555;">Project license (entire work) + PyMuPDF</td>
+            </tr>
+            <tr style="background-color: #333333;">
+                <td style="border: 1px solid #555;"><b>LGPL-3.0.txt</b></td>
+                <td style="border: 1px solid #555;">PySide6 / Qt</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #555;"><b>MPL-2.0.txt</b></td>
+                <td style="border: 1px solid #555;">pyttsx3, OCRmyPDF</td>
+            </tr>
+            <tr style="background-color: #333333;">
+                <td style="border: 1px solid #555;"><b>BSD-3-Clause.txt</b></td>
+                <td style="border: 1px solid #555;">PyPDF2, NumPy, pypdfium2 (alternative)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #555;"><b>HPND.txt</b></td>
+                <td style="border: 1px solid #555;">Pillow</td>
+            </tr>
+            <tr style="background-color: #333333;">
+                <td style="border: 1px solid #555;"><b>Apache-2.0.txt</b></td>
+                <td style="border: 1px solid #555;">qtawesome (parts), Tesseract, pypdfium2 (alternative)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #555;"><b>MIT.txt</b></td>
+                <td style="border: 1px solid #555;">qtawesome</td>
+            </tr>
+            <tr style="background-color: #333333;">
+                <td style="border: 1px solid #555;"><b>OFL-1.1.txt</b></td>
+                <td style="border: 1px solid #555;">Font Awesome (icon font, via qtawesome)</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px;">
+            The file <b><code>THIRD_PARTY_LICENSES.md</code></b> contains a
+            detailed mapping of which library is under which license.
+        </p>
+
+        <hr style="border: 1px solid #555; margin: 20px 0;">
+
+        <h3 style="color: #ffaa66;">Note</h3>
+        <p style="font-size: 11px; color: #AAAAAA;">
+            The complete license texts are protected by copyright and are
+            reproduced verbatim. This display is not legal advice. For
+            licensing questions, please contact the respective rights holder.
+        </p>
+
         </body>
         """
 
-        license_text = QTextBrowser()
-        license_text.setOpenLinks(False)
-        license_text.setOpenExternalLinks(False)
-        license_text.setHtml(license_html)
-        license_text.setStyleSheet(
+    # ======================================================================
+    # Tab 5: CREDITS (hart codiert, Deutsch + Englisch)
+    # ======================================================================
+    def _create_credits_tab(self):
+        """Tab 5: Danksagungen und verwendete Bibliotheken – hart codiert, bilingual."""
+        widget = QWidget()
+        layout = QVBoxLayout(widget)
+        layout.setSpacing(10)
+
+        credits_text = QTextBrowser()
+        credits_text.setOpenLinks(False)
+        credits_text.setOpenExternalLinks(False)
+        credits_text.setHtml(self._build_credits_html())
+        credits_text.setStyleSheet(
             "QTextBrowser {"
             "  background-color: #2D2D2D;"
             "  color: #E0E0E0;"
@@ -30375,34 +30553,245 @@ class InfoWindow(QDialog):
             "  padding: 15px;"
             "}"
         )
-        layout.addWidget(license_text)
-
-        return widget
-
-    # Tab 5
-    def _create_credits_tab(self):
-        """Tab 5: Danksagungen und verwendete Bibliotheken"""
-        widget = QWidget()
-        layout = QVBoxLayout(widget)
-        layout.setSpacing(15)
-
-        # Danksagung
-        thanks_label = QLabel(self.lang.tr("info_credits"))
-        thanks_label.setWordWrap(True)
-        thanks_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
-        thanks_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(thanks_label)
-
-        # Credits-Liste
-        credits_text = QTextEdit()
-        credits_text.setReadOnly(True)
-        credits_text.setHtml(self.lang.tr("info_credits_html"))
-        credits_text.setStyleSheet("font-size: 13px; padding: 10px; border: none;")
-        credits_text.setFrameShape(QTextEdit.Shape.NoFrame)
         layout.addWidget(credits_text)
 
-        layout.addStretch()
         return widget
+
+    def _build_credits_html(self):
+        """Kombinierte Credits-HTML: Deutsch oben, Englisch darunter."""
+        return """
+        <body style="background-color: #2D2D2D; color: #E0E0E0; font-family: sans-serif; font-size: 13px; line-height: 1.6;">
+
+        <h2 style="color: #ffaa66; margin-top: 0;">🙏 Danksagungen</h2>
+
+        <p>
+            PDF Dark View wäre ohne die Arbeit vieler Open-Source-Entwickler:innen
+            und ihrer Communities nicht möglich gewesen. Ein herzlicher Dank geht an:
+        </p>
+
+        <h3 style="color: #ffaa66;">📄 PDF-Engine &amp; -Verarbeitung</h3>
+        <ul>
+            <li><b>Artifex Software</b> und alle PyMuPDF-Mitwirkenden – PyMuPDF / fitz (AGPL-3.0 / kommerzielle Lizenz)</li>
+            <li><b>pypdfium2-Team</b> – pypdfium2 (Apache-2.0 / BSD-3-Clause), Bindung an PDFium (Chromium-Projekt)</li>
+            <li><b>PyPDF2-Mitwirkende</b> – PyPDF2 (BSD-3-Clause)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🖥️ GUI &amp; Icons</h3>
+        <ul>
+            <li><b>The Qt Company</b> und Qt Contributors – PySide6 / Qt (LGPL-3.0)</li>
+            <li><b>Spyder Project Contributors</b> – qtawesome (MIT)<br>
+                Sowie die Icon-Font-Projekte: Font Awesome (SIL OFL 1.1),
+                Material Design Icons (Apache-2.0), Phosphor (MIT)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🖼️ Bild- &amp; Dokumentverarbeitung</h3>
+        <ul>
+            <li><b>Pillow-Mitwirkende</b> – Pillow / PIL (HPND)</li>
+            <li><b>NumPy-Mitwirkende</b> – NumPy (BSD-3-Clause, sofern gebündelt)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🔍 OCR &amp; Sprachausgabe</h3>
+        <ul>
+            <li><b>OCRmyPDF-Mitwirkende</b> – OCRmyPDF (MPL-2.0, sofern gebündelt)</li>
+            <li><b>Tesseract-OCR-Team</b> – Tesseract (Apache-2.0, externes Binary)</li>
+            <li><b>pyttsx3-Mitwirkende</b> – pyttsx3 (MPL-2.0)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🌍 Übersetzungen</h3>
+        <ul>
+            <li><b>DeepSeek (KI)</b> – Übersetzung der GUI-Wörterbücher in mehr als 60 Sprachen.</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">👥 Community</h3>
+        <ul>
+            <li>Allen, die Issues gemeldet, Pull Requests beigesteuert, Übersetzungen
+                geliefert oder das Projekt durch Feedback und Tests verbessert haben.</li>
+            <li>Den Nutzer:innen, die durch ihre Rückmeldungen zur Stabilität und
+                Bedienbarkeit beigetragen haben.</li>
+        </ul>
+
+        <p style="font-size: 12px; color: #CCCCCC;">
+            Sollte jemand versehentlich nicht genannt sein: bitte melden –
+            die Liste wird gerne ergänzt. Die vollständigen Lizenztexte sind im
+            Repository unter <code>licenses/</code> sowie im Bundle unter
+            „Impressum → Third Party Licenses" einsehbar.
+        </p>
+
+        <p style="font-size: 11px; color: #AAAAAA;">
+            © 2026 Toralf Schulz (BinhDiez)
+        </p>
+
+        <!-- ================================================== -->
+        <!-- ENGLISH SECTION                                    -->
+        <!-- ================================================== -->
+
+        <hr style="border: 2px solid #ffaa66; margin: 40px 0 20px 0;">
+
+        <h2 style="color: #ffaa66;">🙏 Credits</h2>
+
+        <p>
+            PDF Dark View would not be possible without the work of many
+            open-source developers and their communities. Warm thanks go to:
+        </p>
+
+        <h3 style="color: #ffaa66;">📄 PDF Engine &amp; Processing</h3>
+        <ul>
+            <li><b>Artifex Software</b> and all PyMuPDF contributors – PyMuPDF / fitz (AGPL-3.0 / commercial license)</li>
+            <li><b>pypdfium2 team</b> – pypdfium2 (Apache-2.0 / BSD-3-Clause), binding to PDFium (Chromium project)</li>
+            <li><b>PyPDF2 contributors</b> – PyPDF2 (BSD-3-Clause)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🖥️ GUI &amp; Icons</h3>
+        <ul>
+            <li><b>The Qt Company</b> and Qt Contributors – PySide6 / Qt (LGPL-3.0)</li>
+            <li><b>Spyder Project Contributors</b> – qtawesome (MIT)<br>
+                Plus the icon font projects: Font Awesome (SIL OFL 1.1),
+                Material Design Icons (Apache-2.0), Phosphor (MIT)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🖼️ Image &amp; Document Processing</h3>
+        <ul>
+            <li><b>Pillow contributors</b> – Pillow / PIL (HPND)</li>
+            <li><b>NumPy contributors</b> – NumPy (BSD-3-Clause, if bundled)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🔍 OCR &amp; Speech Output</h3>
+        <ul>
+            <li><b>OCRmyPDF contributors</b> – OCRmyPDF (MPL-2.0, if bundled)</li>
+            <li><b>Tesseract OCR team</b> – Tesseract (Apache-2.0, external binary)</li>
+            <li><b>pyttsx3 contributors</b> – pyttsx3 (MPL-2.0)</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">🌍 Translations</h3>
+        <ul>
+            <li><b>DeepSeek (AI)</b> – translation of the GUI dictionaries into more than 60 languages.</li>
+        </ul>
+
+        <h3 style="color: #ffaa66;">👥 Community</h3>
+        <ul>
+            <li>Everyone who reported issues, contributed pull requests, provided
+                translations, or improved the project through feedback and tests.</li>
+            <li>The users who contributed to the stability and usability through
+                their feedback.</li>
+        </ul>
+
+        <p style="font-size: 12px; color: #CCCCCC;">
+            If anyone is missing by mistake: please let us know –
+            the list will be gladly extended. The complete license texts are
+            available in the repository under <code>licenses/</code> and in
+            the bundle under "About → Third Party Licenses".
+        </p>
+
+        <p style="font-size: 11px; color: #AAAAAA;">
+            © 2026 Toralf Schulz (BinhDiez)
+        </p>
+
+        </body>
+        """
+
+    # ======================================================================
+    # Helper: licenses-Ordner öffnen / Pfad ermitteln
+    # ======================================================================
+    def _open_licenses_folder(self):
+        """Öffnet den licenses-Ordner im Dateimanager (Finder/Explorer/etc.)."""
+        licenses_dir = self._get_licenses_dir()
+
+        if not licenses_dir:
+            QMessageBox.warning(
+                self,
+                "Lizenzordner nicht gefunden / Licenses folder not found",
+                "Der 'licenses'-Ordner konnte nicht gefunden werden.\n\n"
+                "The 'licenses' folder could not be located.\n\n"
+                "Erwartete Pfade / Expected paths:\n"
+                "• <App>/Contents/Resources/licenses  (macOS Bundle)\n"
+                "• <App>/licenses                     (Windows)\n"
+                "• <Projektordner>/licenses           (Quellcode)\n\n"
+                "Bitte prüfen Sie die Bundle-Struktur.\n"
+                "Please check the bundle structure."
+            )
+            return
+
+        try:
+            url = QUrl.fromLocalFile(licenses_dir)
+            ok = QDesktopServices.openUrl(url)
+            if not ok:
+                QMessageBox.warning(
+                    self,
+                    "Fehler / Error",
+                    "Der Ordner konnte nicht geöffnet werden.\n\n"
+                    "The folder could not be opened.\n\n"
+                    f"{licenses_dir}"
+                )
+        except Exception as e:
+            QMessageBox.warning(
+                self,
+                "Fehler / Error",
+                f"Fehler beim Öffnen des Ordners:\n{e}\n\n"
+                f"Error opening folder:\n{e}"
+            )
+
+    def _get_licenses_dir(self):
+        """Ermittelt den Pfad zum licenses-Ordner (Bundle oder Quellcode)."""
+        candidates = []
+
+        # ---- 1. PyInstaller Bundle ----
+        if getattr(sys, "frozen", False):
+            meipass = getattr(sys, "_MEIPASS", None)
+
+            # 1a) macOS .app: Contents/Resources/licenses
+            #     _MEIPASS ist typ. Contents/Frameworks → eine Ebene hoch
+            if meipass:
+                parent = os.path.dirname(meipass)
+                candidates.append(os.path.join(parent, "Resources", "licenses"))
+                # Fallback: direkt unter _MEIPASS
+                candidates.append(os.path.join(meipass, "licenses"))
+
+            # 1b) Ausgehend von der Executable
+            if hasattr(sys, "executable"):
+                exe_dir = os.path.dirname(sys.executable)
+
+                # macOS: Contents/MacOS/PDFDarkView → ../Resources/licenses
+                candidates.append(
+                    os.path.join(os.path.dirname(exe_dir), "Resources", "licenses")
+                )
+                candidates.append(
+                    os.path.join(os.path.dirname(exe_dir), "Resources")
+                )
+
+                # Windows: neben der .exe
+                candidates.append(os.path.join(exe_dir, "licenses"))
+                candidates.append(os.path.join(exe_dir, "_internal", "licenses"))
+
+        # ---- 2. Quellcode-Verzeichnis ----
+        try:
+            source_dir = os.path.dirname(os.path.abspath(__file__))
+            candidates.append(os.path.join(source_dir, "licenses"))
+            # Falls die .py in einem Unterordner liegt
+            candidates.append(
+                os.path.join(os.path.dirname(source_dir), "licenses")
+            )
+        except Exception:
+            pass
+
+        # ---- 3. Aktuelles Arbeitsverzeichnis ----
+        try:
+            candidates.append(os.path.join(os.getcwd(), "licenses"))
+        except Exception:
+            pass
+
+        # ---- 4. Config-Fallback (falls vorhanden) ----
+        try:
+            if hasattr(Config, "LICENSES_PATH") and Config.LICENSES_PATH:
+                candidates.append(Config.LICENSES_PATH)
+        except Exception:
+            pass
+
+        # ---- Ersten existierenden Ordner zurückgeben ----
+        for path in candidates:
+            if path and os.path.isdir(path):
+                return path
+
+        return None
 
     # Tab 6
     def _create_languages_tab(self):
@@ -30411,14 +30800,12 @@ class InfoWindow(QDialog):
         layout = QVBoxLayout(widget)
         layout.setSpacing(15)
 
-        # Überschrift
         header_label = QLabel(self.lang.tr("info_languages_header"))
         header_label.setWordWrap(True)
         header_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
         header_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(header_label)
 
-        # Sprachliste und Danksagung
         languages_text = QTextEdit()
         languages_text.setReadOnly(True)
         languages_text.setHtml(self.lang.tr("info_languages_html"))
@@ -30476,6 +30863,12 @@ class InfoWindow(QDialog):
                 border-radius: 4px;
                 font-family: monospace;
             }
+            QTextBrowser {
+                background-color: #2D2D2D;
+                color: #E0E0E0;
+                border: 1px solid #555;
+                border-radius: 4px;
+            }
             QPushButton {
                 background-color: #4CAF50;
                 color: white;
@@ -30491,7 +30884,6 @@ class InfoWindow(QDialog):
                 background-color: #3d8b40;
             }
         """)
-
 
 ###==============================================
 ### TEXTFENSTER
