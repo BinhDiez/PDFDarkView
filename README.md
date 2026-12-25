@@ -750,12 +750,103 @@ dokumentiert und gelten zusätzlich zur AGPL-3.0.
 
 ### 🇬🇧 English
 
+This project is licensed under the **GNU Affero General Public License
+v3.0 (AGPL-3.0)** starting from version 3.2.0.
+
+### At a Glance
+
+| | |
+|---|---|
+| ✅ **Use** | free – private and commercial |
+| ✅ **Modifications** | allowed, must be marked as such |
+| ✅ **Distribution** | allowed – as source code or as binaries |
+| ⚠️ **Source-code obligation** | upon distribution (including as a web/network service), the complete corresponding source code must be made available under AGPL-3.0 |
+| ⚠️ **No additional restrictions** | the AGPL rights must not be restricted |
+| ❌ **No license fees** | neither for you nor for users |
+
+**Full license text:** [`LICENSE`](LICENSE)
+
+**Corresponding source code:** this repository
+(`https://github.com/BinhDiez/PDFDarkView`).
+
+**Contact for questions:** via the project's GitHub Issues.
+
+### Note on Earlier Versions
+
+Versions prior to 3.2.0 were released under a different license.
+Those versions remain under their respective license; the switch to
+AGPL-3.0 applies to all versions from 3.2.0 onwards.
+
+### What AGPL-3.0 Means in Practice
+
+AGPL-3.0 is a **free copyleft license**. It allows everyone to use the
+software – including commercially – and does not require any license
+fees. The key difference from permissive licenses such as MIT is:
+**anyone who distributes the program (or runs it as a network service)
+must disclose the complete source code under the same terms.**
+
+This protects the project's freedom permanently: once AGPL, always open
+for all users.
+
+### Third-Party Components
+
+This project bundles additional open-source components (including
+PySide6, PyMuPDF, pypdfium2, qtawesome). Their respective licenses and
+copyright notices are documented in
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and apply in
+addition to the AGPL-3.0.
 
 ---
 
 ### 🇻🇳 Tiếng Việt
 
+## 📄 Giấy phép
 
+Dự án này được cấp phép theo **GNU Affero General Public License v3.0
+(AGPL-3.0)** kể từ phiên bản 3.2.0.
+
+### Tóm tắt
+
+| | |
+|---|---|
+| ✅ **Sử dụng** | miễn phí – cá nhân và thương mại |
+| ✅ **Sửa đổi** | được phép, phải được ghi rõ |
+| ✅ **Phân phối** | được phép – dưới dạng mã nguồn hoặc bản biên dịch |
+| ⚠️ **Nghĩa vụ mã nguồn** | khi phân phối (kể cả dưới dạng dịch vụ web/mạng), phải cung cấp toàn bộ mã nguồn tương ứng theo AGPL-3.0 |
+| ⚠️ **Không hạn chế bổ sung** | không được hạn chế các quyền của AGPL |
+| ❌ **Không phí giấy phép** | không cho bạn và không cho người dùng |
+
+**Toàn văn giấy phép:** [`LICENSE`](LICENSE)
+
+**Mã nguồn tương ứng:** kho lưu trữ này
+(`https://github.com/BinhDiez/PDFDarkView`).
+
+**Liên hệ:** qua GitHub Issues của dự án.
+
+### Lưu ý về các phiên bản trước
+
+Các phiên bản trước 3.2.0 được phát hành theo giấy phép khác.
+Các phiên bản đó vẫn giữ nguyên giấy phép của chúng; việc chuyển sang
+AGPL-3.0 áp dụng cho tất cả các phiên bản từ 3.2.0 trở đi.
+
+### AGPL-3.0 có nghĩa gì trong thực tế
+
+AGPL-3.0 là một **giấy phép copyleft tự do**. Nó cho phép mọi người sử
+dụng phần mềm – kể cả thương mại – và không yêu cầu bất kỳ phí giấy
+phép nào. Điểm khác biệt chính so với các giấy phép dễ dãi như MIT là:
+**bất kỳ ai phân phối chương trình (hoặc chạy nó như một dịch vụ mạng)
+đều phải công bố toàn bộ mã nguồn theo cùng các điều khoản.**
+
+Điều này bảo vệ sự tự do của dự án một cách lâu dài: đã là AGPL thì
+mãi mãi mở cho mọi người dùng.
+
+### Thành phần bên thứ ba
+
+Dự án này đóng gói thêm các thành phần mã nguồn mở (bao gồm PySide6,
+PyMuPDF, pypdfium2, qtawesome). Giấy phép và thông báo bản quyền tương
+ứng được ghi lại trong
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) và áp dụng bổ sung
+cho AGPL-3.0.
 
 </details>
 
