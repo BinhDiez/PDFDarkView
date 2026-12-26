@@ -19,7 +19,9 @@
 
 ---
 
-<details id="lang-de" open>
+<a id="lang-de"></a>
+
+<details open>
 <summary><strong>🇩🇪 Deutsch</strong></summary>
 
 ## Beschreibung
@@ -139,7 +141,9 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 
 ---
 
-<details id="lang-en" open>
+<a id="lang-en"></a>
+
+<details>
 <summary><strong>🇬🇧 English</strong></summary>
 
 ## Description
@@ -258,7 +262,9 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 ---
 
-<details id="lang-vi" open>
+<a id="lang-vi"></a>
+
+<details>
 <summary><strong>🇻🇳 Tiếng Việt</strong></summary>
 
 ## Mô tả
