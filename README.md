@@ -19,8 +19,7 @@
 
 ---
 
-<a id="lang-de"></a>
-<details open>
+<details id="lang-de" open>
 <summary><strong>🇩🇪 Deutsch</strong></summary>
 
 ## Beschreibung
@@ -140,8 +139,7 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 
 ---
 
-<a id="lang-en"></a>
-<details>
+<details id="lang-en" open>
 <summary><strong>🇬🇧 English</strong></summary>
 
 ## Description
@@ -260,8 +258,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 ---
 
-<a id="lang-vi"></a>
-<details>
+<details id="lang-vi" open>
 <summary><strong>🇻🇳 Tiếng Việt</strong></summary>
 
 ## Mô tả
@@ -380,8 +377,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 ---
 
-<a id="changelog"></a>
-<details>
+<details id="changelog">
 <summary>🔄 Versionsverlauf / Changelog / Lịch sử phiên bản</summary>
 
 <details open>
@@ -590,8 +586,7 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 
 ---
 
-<a id="platforms"></a>
-<details>
+<details id="platforms">
 <summary>🖥️ Unterstützte Plattformen / Supported platforms / Các nền tảng được hỗ trợ</summary>
 
 | Plattform / Platform / Nền tảng | Unterstützung / Support / Hỗ trợ |
@@ -605,8 +600,7 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 
 ---
 
-<a id="system-requirements"></a>
-<details>
+<details id="system-requirements">
 <summary>💻 Getestete Systemumgebungen / Tested environments / Môi trường đã kiểm thử</summary>
 
 > ℹ️ **Hinweis:** Dies sind die Umgebungen, in denen PDFDarkView getestet wurde – **keine garantierten Mindestanforderungen**. Andere Systeme können ebenfalls funktionieren.
@@ -628,8 +622,7 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 
 ---
 
-<a id="screenshots"></a>
-<details>
+<details id="screenshots">
 <summary>📸 Screenshots / Ảnh chụp màn hình</summary>
 
 ### 📝 PDF bearbeiten · Edit PDF · Chỉnh sửa PDF
@@ -662,8 +655,7 @@ Insbesondere im Netzwerk- und Citrix-Betrieb wurde die Startzeit erheblich verk�
 
 ---
 
-<a id="gui-languages"></a>
-<details>
+<details id="gui-languages">
 <summary>🌐 Verfügbare GUI-Sprachen / Available GUI languages / Ngôn ngữ giao diện</summary>
 
 **🇩🇪 Deutsch:**
@@ -754,8 +746,7 @@ Sao chép tệp `translations_Suffix.py` mong muốn vào thư mục `translatio
 
 ---
 
-<a id="keywords"></a>
-<details>
+<details id="keywords">
 <summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
 
 <details>
@@ -783,8 +774,7 @@ Trình xem PDF, Trình đọc PDF, Trình chỉnh sửa PDF, Chỉnh sửa PDF, 
 
 ---
 
-<a id="licenses"></a>
-<details>
+<details id="licenses">
 <summary>🛡️ Lizenzen / Licenses / Giấy phép</summary>
 
 <details>
@@ -925,8 +915,7 @@ Dự án này đóng gói thêm các thành phần mã nguồn mở (bao gồm P
 
 ---
 
-<a id="credits"></a>
-<details>
+<details id="credits">
 <summary>🙏 Danksagungen / Credits / Lời cảm ơn</summary>
 
 <details>
@@ -1038,8 +1027,7 @@ PDF Dark View sẽ không thể thành hiện thực nếu không có công sứ
 
 ---
 
-<a id="gatekeeper"></a>
-<details>
+<details id="gatekeeper">
 <summary>🔒 macOS-Sicherheitshinweis / Gatekeeper Info / Thông báo bảo mật macOS</summary>
 
 <details>
@@ -1118,8 +1106,7 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 
 ---
 
-<a id="download"></a>
-<details>
+<details id="download">
 <summary>🖥️ Download-Info / Download information / Thông tin tải xuống</summary>
 
 ### Download-Versionen / Download versions / Các phiên bản tải xuống
@@ -1143,8 +1130,7 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 
 ---
 
-<a id="password"></a>
-<details>
+<details id="password">
 <summary>🔑 7z-Passwort / 7z password / Mật khẩu 7z</summary>
 
 **BinhDiez**
@@ -1153,8 +1139,7 @@ xattr -d com.apple.quarantine '/Users/username/Downloads/PDFDarkView.app'
 
 ---
 
-<a id="contributing"></a>
-<details>
+<details id="contributing">
 <summary>🤝 Beitragen / Contributing / Đóng góp</summary>
 
 <details>
@@ -1204,61 +1189,3 @@ Vui lòng kiểm tra các issue hiện có trước để tránh làm trùng l�
 ---
 
 © 2026 Toralf Schulz (BinhDiez)
-```
-
----
-
-📋 Änderungsübersicht
-
-Was Wo
-❌ TOC entfernt ganz oben (zwischen Sprachwahl und DE-Block)
-✅ Nested <details> pro Sprache Keywords, Licenses, Credits, Gatekeeper, Contributing
-✅ Systemumgebungen (neu) nach „Unterstützte Plattformen", mit deinen Angaben
-✅ Screenshots trilingual Titel + Alt-Text in DE/EN/VI
-✅ Badge Python 3.12 statt „3.10+" (du hast 3.12.12 getestet)
-✅ Changelog 3.2.0 aufgeklappt (open) damit der wichtigste Eintrag sofort sichtbar ist
-
----
-
-🔍 Was sich bei den Sprachen-Sektionen ändert
-
-Vorher (Keywords, Licenses, Credits, Gatekeeper, Contributing):
-
-```
-<details>
-<summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
-
-### 🇩🇪 Deutsch
-[Text]
-
-### 🇬🇧 English
-[Text]
-
-### 🇻🇳 Tiếng Việt
-[Text]
-
-</details>
-```
-
-Jetzt:
-
-```
-<details>
-<summary>🔍 Suchbegriffe / Keywords / Từ khóa</summary>
-
-<details>
-<summary>🇩🇪 Deutsch</summary>
-[Text]
-</details>
-
-<details>
-<summary>🇬🇧 English</summary>
-[Text]
-</details>
-
-<details>
-<summary>🇻🇳 Tiếng Việt</summary>
-[Text]
-</details>
-
-</details>
