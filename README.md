@@ -143,7 +143,7 @@ Die Anwendung vereint PDF-Anzeige, Bearbeitung, OCR-Texterkennung, Dokumentkonve
 
 <a id="lang-en"></a>
 
-<details>
+<details open>
 <summary><strong>🇬🇧 English</strong></summary>
 
 ## Description
@@ -264,7 +264,7 @@ It combines PDF viewing, editing, OCR text recognition, document conversion, acc
 
 <a id="lang-vi"></a>
 
-<details>
+<details open>
 <summary><strong>🇻🇳 Tiếng Việt</strong></summary>
 
 ## Mô tả
